@@ -17,5 +17,17 @@ for f in debs/*.deb; do
   } >> Packages
 done
 gzip -9 -n -k -f Packages
-printf 'Origin: srl06's Repo\nLabel: srl06\nSuite: stable\nCodename: ios\nVersion: 1.0\nArchitectures: iphoneos-arm64 iphoneos-arm64e\nComponents: main\nDescription: srl06‘s Repo - iOS jailbreak APT repository\n' > Release
+
+# Release 用 heredoc 写：里面的撇号、引号、反斜杠都不会打断 shell 语法
+cat > Release <<'EOF'
+Origin: srl06's Repo
+Label: srl06
+Suite: stable
+Codename: ios
+Version: 1.0
+Architectures: iphoneos-arm64 iphoneos-arm64e
+Components: main
+Description: srl06‘s Repo - iOS jailbreak APT repository
+EOF
+
 echo "OK: $(grep -c '^Package: ' Packages) 个包已写入 Packages / Packages.gz / Release"
