@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
 <title>源设置</title>
 <style>
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--dim:#8b949e;--acc:#2f81f7;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
@@ -13,9 +15,11 @@ h1{font-size:20px;margin:4px 0 2px}
 .card h2{font-size:15px;margin:0 0 10px;font-weight:600}
 .card h2 span{color:var(--dim);font-weight:400;font-size:12px}
 label{display:block;color:var(--dim);font-size:12px;margin:10px 0 4px;letter-spacing:.3px}
-input,textarea{width:100%;background:#0d1117;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit}
-textarea{min-height:90px;resize:vertical;line-height:1.5;font-family:ui-monospace,Menlo,monospace;font-size:13px}
-input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+input,textarea,select{width:100%;background:#0d1117;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit;-webkit-appearance:none}
+select{padding:11px 12px}
+textarea{min-height:80px;resize:vertical;line-height:1.5;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc)}
+input[type=file]{padding:9px;font-size:13px;color:var(--dim)}
 button{border:none;border-radius:12px;padding:13px 16px;font-size:16px;font-weight:600;background:var(--acc);color:#fff;width:100%;margin-top:12px}
 button:active{opacity:.75}
 button.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);font-weight:500;font-size:15px}
@@ -29,10 +33,15 @@ button:disabled{opacity:.5}
 .chk{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:13px;margin-top:12px}
 .chk input{width:auto;flex:0 0 auto}
 a{color:var(--acc)}
+.iconrow{display:flex;align-items:center;gap:14px;margin-bottom:4px}
+.iconprev{width:72px;height:72px;border-radius:16px;background:#0d1117;border:1px solid var(--line);object-fit:cover;flex:0 0 auto}
+.iconmeta{font-size:12.5px;color:var(--dim);line-height:1.6;word-break:break-all}
+.two{display:flex;gap:8px}
+.two>*{flex:1;min-width:0}
 </style>
 
-<h1>源设置 <span class="tag">v1</span></h1>
-<div class="sub">改 Sileo 源里显示的名字（就是 <code>Release</code> 的 <span class="k">Label</span>），保存时自动同时改好 <code>mkindex.sh</code>、<code>Release</code>、<code>index.html</code>，不会出现「下次重建索引又被改回去」的问题。<br>纯前端，token 只在这个页面里用。</div>
+<h1>源设置 <span class="tag">v3</span></h1>
+<div class="sub">改 Sileo 源的名字、说明、头像。保存时自动同步 <code>Release</code>、<code>mkindex.sh</code>、<code>index.html</code>，不会出现「重建索引又被改回去」。<br>纯前端，token 只在这个页面里用。</div>
 
 <div class="card">
   <h2>1 · GitHub token</h2>
@@ -46,42 +55,63 @@ a{color:var(--acc)}
 
 <div class="card hide" id="formCard">
   <h2>2 · 源信息 <span id="repoTag"></span></h2>
-  <label><span class="k">Label</span> —— Sileo 里看到的源名称（最常改的就是它）</label>
+  <label><span class="k">Label</span> —— Sileo 里看到的源名称</label>
   <input id="f_Label" autocapitalize="off" autocorrect="off" spellcheck="false">
-  <label>Origin —— 源的英文标识，建议保持短标识不动</label>
+  <label>Origin —— 源的英文标识（Genesis/兼容性判断会用）</label>
   <input id="f_Origin" autocapitalize="off" autocorrect="off" spellcheck="false">
-  <label>Description —— 源详情里的一句话</label>
+  <label>源说明 Description —— 源详情页里显示的那句话</label>
   <textarea id="f_Description" rows="3"></textarea>
   <label>Suite / Codename</label>
-  <div style="display:flex;gap:8px">
+  <div class="two">
     <input id="f_Suite" autocapitalize="off" autocorrect="off" spellcheck="false">
     <input id="f_Codename" autocapitalize="off" autocorrect="off" spellcheck="false">
   </div>
   <label>Version / Architectures / Components</label>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <input id="f_Version" style="flex:1;min-width:80px" autocapitalize="off" autocorrect="off" spellcheck="false">
-    <input id="f_Architectures" style="flex:2;min-width:150px" autocapitalize="off" autocorrect="off" spellcheck="false">
-    <input id="f_Components" style="flex:1;min-width:80px" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <div class="two">
+    <input id="f_Version" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <input id="f_Architectures" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <input id="f_Components" autocapitalize="off" autocorrect="off" spellcheck="false">
   </div>
-  <div class="chk"><input id="syncIndex" type="checkbox" checked><span>同时改 <code>index.html</code> 首页标题</span></div>
-  <button class="ghost" id="preview">预览改动（不提交）</button>
-  <button id="save">保存到仓库</button>
-  <div id="saveRes"></div>
+  <div class="chk"><input id="syncIndex" type="checkbox" checked><span>同时把 <code>index.html</code> 首页标题里的名字换掉</span></div>
+</div>
+
+<div class="card hide" id="iconCard">
+  <h2>3 · 源头像 <span id="iconTag"></span></h2>
+  <div class="iconrow">
+    <img id="iconPreview" class="iconprev" alt="当前图标">
+    <div class="iconmeta" id="iconMeta">加载中…</div>
+  </div>
+  <label>选一张新图（自动居中裁成正方形，转成 PNG）</label>
+  <input id="iconFile" type="file" accept="image/*">
+  <label>输出尺寸</label>
+  <select id="iconSize">
+    <option value="512" selected>512 × 512（推荐）</option>
+    <option value="1024">1024 × 1024</option>
+    <option value="256">256 × 256</option>
+    <option value="0">不缩放（原图尺寸，仅当本来就是 PNG）</option>
+  </select>
+  <div class="chk"><input id="iconBoth" type="checkbox" checked><span>同时更新 <code>icon.png</code>（两张保持一致）</span></div>
+  <button class="ghost" id="iconReset">还原成当前图标</button>
+  <div id="iconRes"></div>
+  <div class="hint">Sileo / Zebra 读的是仓库根目录的 <code>CydiaIcon.png</code>。现在这张 861 KB 偏大，会明显拖慢源列表加载；512×512 的 PNG 一般只有几十 KB。</div>
 </div>
 
 <div class="card hide" id="outCard">
-  <h2>3 · 改动预览</h2>
+  <h2>4 · 改动预览</h2>
   <div id="diff"></div>
+  <button class="ghost" id="preview">刷新预览（不提交）</button>
+  <button id="save">保存到仓库</button>
+  <div id="saveRes"></div>
 </div>
 
 <div class="card">
   <h2>改完怎么生效</h2>
   <div class="hint">1. 保存后 GitHub Actions 会自动重建一次索引（因为 <code>mkindex.sh</code> 变了），约 1 分钟。<br>
-  2. Sileo 会缓存源名称：要看到新名字，把源删掉再重新添加，或杀掉 Sileo 重开。只下拉刷新通常还是旧名。<br>
-  3. 别人添加你的源时看到的就是新的 <span class="k">Label</span>。</div>
+  2. Sileo 缓存了源名和图标：要看到新名字/新头像，把源删掉再重新添加，或杀掉 Sileo 重开。只下拉刷新通常还是旧的。<br>
+  3. 别人添加你的源时看到的就是新的 <span class="k">Label</span> 和头像。</div>
 </div>
 
-<p class="hint"><a href="debtool.html">→ deb 编辑台</a> · <a href="index.html">→ 源首页</a></p>
+<p class="hint"><a href="index.html">→ 私用入口</a> · <a href="debtool.html">→ deb 编辑台</a></p>
 
 <script>
 //<CORE>
@@ -162,13 +192,21 @@ function planChanges(files, fields, opt) {
   return out;
 }
 //</CORE>
-
 /* ================= 页面逻辑 ================= */
 const $ = (id) => document.getElementById(id);
 const FIELDS = ['Label', 'Origin', 'Description', 'Suite', 'Codename', 'Version', 'Architectures', 'Components'];
+const ICON_PATHS = ['CydiaIcon.png', 'icon.png'];
+const ICON_BASE = 'https://srl06.github.io/repo/';
 let st = { token: '', branch: 'main', files: {}, sha: {}, loaded: false };
+let icon = { bytes: null, name: '', blobUrl: '', sha: {}, size: {}, dirty: false };
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function kb(n) { return (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB'; }
+function bytesToB64(u8) {
+  let s = ''; const CH = 0x8000;
+  for (let i = 0; i < u8.length; i += CH) s += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+  return btoa(s);
+}
 
 async function ghGet(path, token) {
   const r = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + encodeURI(path) + '?ref=' + st.branch, {
@@ -182,7 +220,13 @@ async function ghGet(path, token) {
   return r.json();
 }
 async function ghPut(path, text, sha, token, message) {
-  const body = { message, content: textToB64(text), branch: st.branch };
+  return ghPutRaw(path, textToB64(text), sha, token, message);
+}
+async function ghPutBytes(path, bytes, sha, token, message) {
+  return ghPutRaw(path, bytesToB64(bytes), sha, token, message);
+}
+async function ghPutRaw(path, b64, sha, token, message) {
+  const body = { message, content: b64, branch: st.branch };
   if (sha) body.sha = sha;
   const r = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + encodeURI(path), {
     method: 'PUT',
@@ -203,11 +247,104 @@ function fillForm(fields) {
   for (const k of FIELDS) $('f_' + k).value = fields[k] == null ? '' : fields[k];
 }
 function diffHtml(changes) {
-  if (!changes.length) return '<div class="res ok">没有需要改动的内容，三个文件已经一致。</div>';
+  if (!changes.length) return '<div class="res ok">文字字段没有需要改动的内容。</div>';
   return changes.map((c) =>
-    `<div class="res"><span class="warn">${esc(c.path)}</span>\n` +
-    c.text.split('\n').slice(0, 14).map((l) => (l ? '  ' + esc(l) : '')).join('\n') +
-    (c.text.split('\n').length > 14 ? '\n  …' : '') + '</div>').join('');
+    '<div class="res"><span class="warn">' + esc(c.path) + '</span>\n' +
+    c.text.split('\n').slice(0, 16).map((l) => (l ? '  ' + esc(l) : '')).join('\n') +
+    (c.text.split('\n').length > 16 ? '\n  …' : '') + '</div>').join('');
+}
+
+/* ---------- 头像 ---------- */
+function showIconSize() {
+  const img = $('iconPreview');
+  const bytes = icon.bytes ? icon.bytes.length : (icon.size['CydiaIcon.png'] || 0);
+  const dim = img.naturalWidth ? img.naturalWidth + '×' + img.naturalHeight : '…';
+  $('iconMeta').textContent = dim + ' · ' + (bytes ? kb(bytes) : '…') +
+    (icon.dirty ? '\n（已选新图，点保存才生效）' : '\n线上当前这张');
+}
+function refreshIconPreview(bust) {
+  const img = $('iconPreview');
+  if (icon.bytes) {
+    if (icon.blobUrl) URL.revokeObjectURL(icon.blobUrl);
+    icon.blobUrl = URL.createObjectURL(new Blob([icon.bytes], { type: 'image/png' }));
+    img.src = icon.blobUrl;
+  } else {
+    img.src = ICON_BASE + 'CydiaIcon.png' + (bust ? '?v=' + Date.now() : '');
+  }
+}
+function setIconBytes(bytes, name, w, h) {
+  icon.bytes = bytes; icon.name = name; icon.dirty = true;
+  refreshIconPreview(false);
+  showIconSize();
+}
+function squarePng(file, size) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        URL.revokeObjectURL(url);
+        const side = Math.min(img.naturalWidth, img.naturalHeight);
+        const out = size || Math.min(img.naturalWidth, img.naturalHeight);
+        const c = document.createElement('canvas');
+        c.width = out; c.height = out;
+        const ctx = c.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, out, out);
+        c.toBlob((blob) => {
+          if (!blob) { reject(new Error('转 PNG 失败')); return; }
+          blob.arrayBuffer().then((ab) => resolve({ bytes: new Uint8Array(ab), w: out, h: out }));
+        }, 'image/png');
+      } catch (e) { reject(e); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('这个图片读不了（格式不支持？）')); };
+    img.src = url;
+  });
+}
+
+$('iconFile').addEventListener('change', async (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const box = $('iconRes');
+  box.innerHTML = '<div class="res">处理中…</div>';
+  try {
+    const size = parseInt($('iconSize').value, 10);
+    if (!size && /^image\/png$/i.test(file.type)) {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      setIconBytes(bytes, file.name, 0, 0);
+      box.innerHTML = '<div class="res ok">已载入 ' + esc(file.name) + '（PNG 原样，' + kb(bytes.length) + '），点下面的「保存到仓库」写入。</div>';
+    } else {
+      const r = await squarePng(file, size);
+      setIconBytes(r.bytes, file.name, r.w, r.h);
+      box.innerHTML = '<div class="res ok">已处理 ' + esc(file.name) + ' → ' + r.w + '×' + r.h + ' PNG，' + kb(r.bytes.length) + '（点「保存到仓库」写入）</div>';
+    }
+  } catch (e) {
+    box.innerHTML = '<div class="res bad">' + esc(e.message) + '</div>';
+  }
+});
+
+$('iconReset').addEventListener('click', () => {
+  icon.bytes = null; icon.name = ''; icon.dirty = false;
+  if (icon.blobUrl) { URL.revokeObjectURL(icon.blobUrl); icon.blobUrl = ''; }
+  $('iconFile').value = '';
+  $('iconRes').innerHTML = '';
+  refreshIconPreview(true);
+  setTimeout(showIconSize, 300);
+});
+$('iconPreview').addEventListener('load', showIconSize);
+
+async function loadAll(token) {
+  const rr = await fetch('https://api.github.com/repos/' + REPO, { headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' } });
+  if (rr.ok) { const rj = await rr.json(); st.branch = rj.default_branch || 'main'; }
+  const paths = ['Release', 'mkindex.sh', 'index.html'];
+  const got = await Promise.all(paths.map((p) => ghGet(p, token)));
+  st.files = {}; st.sha = {};
+  paths.forEach((p, i) => { st.files[p] = b64ToText(got[i].content); st.sha[p] = got[i].sha; });
+  const icons = await Promise.all(ICON_PATHS.map((p) => ghGet(p, token)));
+  icon.sha = {}; icon.size = {};
+  ICON_PATHS.forEach((p, i) => { icon.sha[p] = icons[i].sha; icon.size[p] = icons[i].size || 0; });
+  return parseKV(st.files.Release);
 }
 
 $('token').value = (() => { try { return localStorage.getItem('gh_token') || ''; } catch (e) { return ''; } })();
@@ -222,19 +359,16 @@ $('load').addEventListener('click', async () => {
   st.token = token;
   btn.disabled = true; btn.textContent = '读取中…'; $('loadRes').innerHTML = '';
   try {
-    // 默认分支
-    const rr = await fetch('https://api.github.com/repos/' + REPO, { headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' } });
-    if (rr.ok) { const rj = await rr.json(); st.branch = rj.default_branch || 'main'; }
-    const paths = ['Release', 'mkindex.sh', 'index.html'];
-    const got = await Promise.all(paths.map((p) => ghGet(p, token)));
-    st.files = {}; st.sha = {};
-    paths.forEach((p, i) => { st.files[p] = b64ToText(got[i].content); st.sha[p] = got[i].sha; });
-    const rel = parseKV(st.files.Release);
+    const rel = await loadAll(token);
     fillForm(rel);
     st.loaded = true;
     $('repoTag').textContent = REPO + ' @' + st.branch;
     $('formCard').classList.remove('hide');
-    $('loadRes').innerHTML = '<div class="res ok">✅ 已读取。当前名字：' + esc(rel.Label || '(空)') + '</div>';
+    $('iconCard').classList.remove('hide');
+    $('outCard').classList.remove('hide');
+    $('iconTag').textContent = 'CydiaIcon.png';
+    refreshIconPreview(true);
+    $('loadRes').innerHTML = '<div class="res ok">✅ 已读取。当前名字：' + esc(rel.Label || '(空)') + '\n头像：' + kb(icon.size['CydiaIcon.png'] || 0) + '</div>';
   } catch (err) {
     $('loadRes').innerHTML = '<div class="res bad">读取失败：' + esc(err.message) +
       (err.status === 401 ? '\ntoken 无效或已过期' : err.status === 404 ? '\n仓库或文件不存在，或 token 没有这个仓库的权限' : '') + '</div>';
@@ -242,12 +376,13 @@ $('load').addEventListener('click', async () => {
 });
 
 $('preview').addEventListener('click', () => {
-  if (!st.loaded) return;
+  if (!st.loaded) { $('saveRes').innerHTML = '<div class="res warn">先点上面的「读取当前源设置」</div>'; return; }
   try {
     const changes = planChanges(st.files, readForm(), { syncIndex: $('syncIndex').checked });
-    $('outCard').classList.remove('hide');
-    $('diff').innerHTML = diffHtml(changes);
-    $('saveRes').innerHTML = changes.length ? '' : '<div class="res warn">没有改动</div>';
+    const extra = icon.bytes ? '<div class="res warn">' + ICON_PATHS.slice(0, $('iconBoth').checked ? 2 : 1).join('、') + ' ← 新头像 ' + kb(icon.bytes.length) + '</div>' : '';
+    $('diff').innerHTML = diffHtml(changes) + extra;
+    if (!changes.length && !icon.bytes) $('diff').innerHTML = '<div class="res ok">没有需要改动的内容。</div>';
+    $('saveRes').innerHTML = '';
   } catch (err) {
     $('saveRes').innerHTML = '<div class="res bad">' + esc(err.message) + '</div>';
   }
@@ -259,29 +394,46 @@ $('save').addEventListener('click', async () => {
   let changes;
   try { changes = planChanges(st.files, readForm(), { syncIndex: $('syncIndex').checked }); }
   catch (err) { $('saveRes').innerHTML = '<div class="res bad">' + esc(err.message) + '</div>'; return; }
-  if (!changes.length) { $('saveRes').innerHTML = '<div class="res warn">没有改动，不用保存</div>'; return; }
-  $('outCard').classList.remove('hide'); $('diff').innerHTML = diffHtml(changes);
-  btn.disabled = true; btn.textContent = '保存中…'; $('saveRes').innerHTML = '';
+  const iconPaths = icon.bytes ? ICON_PATHS.slice(0, $('iconBoth').checked ? 2 : 1) : [];
+  if (!changes.length && !iconPaths.length) { $('saveRes').innerHTML = '<div class="res warn">没有改动，不用保存</div>'; return; }
+
   const label = readForm().Label || '';
-  const message = 'chore(source): 源名称改为「' + label + '」';
+  const message = 'chore(source): 更新源信息' + (label ? '「' + label + '」' : '');
   const done = [];
+  btn.disabled = true; btn.textContent = '保存中…'; $('saveRes').innerHTML = '';
   try {
+    for (const p of iconPaths) {
+      const j = await ghPutBytes(p, icon.bytes, icon.sha[p], st.token, message);
+      if (j && j.content && j.content.sha) icon.sha[p] = j.content.sha;
+      icon.size[p] = icon.bytes.length;
+      done.push(p);
+    }
     for (const c of changes) {
       const j = await ghPut(c.path, c.text, st.sha[c.path], st.token, message);
       if (j && j.content && j.content.sha) st.sha[c.path] = j.content.sha;
       st.files[c.path] = c.text;
       done.push(c.path);
     }
+    const iconDone = iconPaths.length > 0;
+    if (iconDone) {
+      icon.bytes = null; icon.name = ''; icon.dirty = false;
+      if (icon.blobUrl) { URL.revokeObjectURL(icon.blobUrl); icon.blobUrl = ''; }
+      $('iconFile').value = '';
+      $('iconRes').innerHTML = '';
+    }
     $('saveRes').innerHTML = '<div class="res ok">✅ 已保存：' + done.join('、') +
-      '\nActions 会自动重建索引，约 1 分钟后生效。\nSileo 里把源删掉重新添加（或杀掉 Sileo 重开）才能看到新名字。</div>';
-    // 重新读一次，拿到最新 sha，避免连续保存冲突
+      '\nActions 会自动重建索引，约 1 分钟后生效。' +
+      '\nSileo 里把源删掉重新添加（或杀掉 Sileo 重开），才能看到新的名字/头像。' +
+      (iconDone ? '\n头像已写入，Pages 大约 1 分钟后才对外生效。' : '') + '</div>';
     const got = await Promise.all(['Release', 'mkindex.sh', 'index.html'].map((p) => ghGet(p, st.token)));
     ['Release', 'mkindex.sh', 'index.html'].forEach((p, i) => { st.sha[p] = got[i].sha; st.files[p] = b64ToText(got[i].content); });
     fillForm(parseKV(st.files.Release));
+    refreshIconPreview(true);
   } catch (err) {
     $('saveRes').innerHTML = '<div class="res bad">保存失败：' + esc(err.message) +
-      (done.length ? '\n已写入：' + done.join('、') + '\n可再点一次「保存」补齐（sha 已刷新）' : '') + '</div>';
+      (done.length ? '\n已写入：' + done.join('、') + '\n可再点一次「保存到仓库」补齐（sha 已刷新）' : '') + '</div>';
   } finally { btn.disabled = false; btn.textContent = '保存到仓库'; }
 });
+
 </script>
 </html>
