@@ -100,6 +100,23 @@ MD5sum: ab5d57000ddeb9b4e8352bad37e589af
 SHA1: 6994ecd0c8b9975ce5c882ad635854e8927f0b20
 SHA256: 02ed05daa0df5ac3e2e233e0d9af54203535bc39b360677965b6195d5577b963
 
+Package: com.srl06.ebnoads
+Name: 光大银行NoAds
+Description: 去掉光大银行的开屏广告
+Maintainer: srl06
+Author: srl06
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Tag: purpose::extension
+Architecture: iphoneos-arm64e
+Version: 0.5
+Installed-Size: 240
+Filename: debs/com.srl06.ebnoads_0.5_iphoneos-arm64e.deb
+Size: 42422
+MD5sum: 463dd14fa3dfe8ab050867a96cbe536d
+SHA1: 17291ef3482962f31fe9c30bdc0268d9c7cf901a
+SHA256: 2e1a323ecb2d008311aed0aa6c77f81ff2fb0c8190677afa1783ea8129d1f2f5
+
 Package: com.srl06.jobnoads
 Name: 前程无忧NoAds
 Description: 去掉前程无忧(51job)启动时的开屏广告，启动不再等待广告，直接进入 App。
