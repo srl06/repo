@@ -1,0 +1,48 @@
+name: Rebuild repo index
+
+# 作用：往 debs/ 里加/删 deb 后，自动重新生成 Packages / Packages.gz / Release 并提交回 main。
+# 配合「Settings → Pages → Source = Deploy from a branch → main / (root)」使用，
+# 完全不依赖 deploy-pages 那套 artifact 部署，避免 “No artifacts named github-pages” 失败。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'debs/**'
+      - 'mkindex.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-index
+  cancel-in-progress: true
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dpkg-dev
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev
+
+      - name: Rebuild index
+        run: |
+          bash mkindex.sh
+          touch .nojekyll
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Packages Packages.gz Release .nojekyll
+          if git diff --cached --quiet; then
+            echo "索引无变化，跳过提交"
+          else
+            git commit -m "chore: rebuild Packages index"
+            git push
+          fi
