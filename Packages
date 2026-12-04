@@ -1,0 +1,170 @@
+Package: com.huayuarc.cputhermal
+Name: CPU 解除温控
+Author: Huayuarc
+Description: 适配 iOS 15-17 与不同 iPhone/iPad 机型的温控管理插件。注入 thermalmonitord，固定解除温控模式，支持 CPU/GPU/Package 温控旁路、ProMotion 120Hz 与 /System/Library/ThermalMonitor 一键挂载优化。
+Depends: mobilesubstrate, preferenceloader
+Maintainer: Huayuarc
+Section: Tweaks
+Icon: https://huayuarc.github.io/icon/cputhermal.png
+Sileodepiction: https://huayuarc.github.io/sileodepiction/CPUthermal/js.json
+Architecture: iphoneos-arm64e
+Version: 1.6.2-102
+Installed-Size: 1900
+Filename: debs/com.huayuarc.cputhermal_1.6.2-102_iphoneos-arm64e.deb
+Size: 134206
+MD5sum: e8f47eab30bc061168825171dd78f18c
+SHA1: 40252a5ac155f7c1d320cdfb779747992810bfe3
+SHA256: baa2737e2144a9d1294c1a6be7935893395b65a63dbee80b2988aadd7d9b0d30
+
+Package: com.nan.bindfs
+Section: Terminal_Support
+Maintainer: 无尽伤痛都锁进黑夜 & zhaonan
+Architecture: iphoneos-arm64e
+Version: 0.3.6
+Conflicts: mobilesubstrate (= 999)
+Depends: coreutils, sed, plutil, firmware (>> 14.0), firmware (<< 16.0)
+Description: 以 bindfs 挂载文件夹的 cli 工具
+Name: mount_bindfs (Dopamine)
+Author: 无尽伤痛都锁进黑夜 & zhaonan
+SileoDepiction: https://invalidunit.github.io/sileodepiction/com.nan.bindfs/js.json
+Icon: https://invalidunit.github.io/sileodepiction/Default/image_terminal.png
+Filename: debs/com.nan.bindfs_0.3.6_iphoneos-arm64e.deb
+Size: 8908
+MD5sum: 596deee91c70a5ba595f97c48fa4af5e
+SHA1: e9b6fab41a83efdf1e69bc7626b60a07e15c4ea1
+SHA256: cb5a39a7b09c67b12f524c4f79efad7d9719b549d22968eb451093ddc778fb7a
+
+Package: com.nan.bindfs
+Name: mount_bindfs (Dopamine)
+Version: 0.5.1
+Section: Terminal_Support
+Architecture: iphoneos-arm64e
+Author: 无尽伤痛都锁进黑夜 & zhaonan
+Maintainer: 无尽伤痛都锁进黑夜 & zhaonan
+Conflicts: mobilesubstrate (= 999)
+Depends: coreutils, sed, plutil, firmware (>> 14.0)
+Description: 以 bindfs 挂载文件夹的 cli 工具
+SileoDepiction: https://invalidunit.github.io/sileodepiction/com.nan.bindfs/js.json
+Icon: https://invalidunit.github.io/sileodepiction/Default/image_terminal.png
+Filename: debs/com.nan.bindfs_0.5.1_iphoneos-arm64e.deb
+Size: 12392
+MD5sum: 70779add060efe545244a4a8702088a2
+SHA1: 93e22aa8cfeca5a834c54cad44d9c1f484b584d7
+SHA256: e96b67748f1e6b9c2728e3bf73ac82ad619bdf0b6d8985618ad9b75255ab3357
+
+Package: com.nan.givemedeb
+Name: Give me deb
+Version: 0.1.4
+Section: Addons
+Architecture: iphoneos-arm64e
+Author: zhaonan <invalidunit@icloud.com>
+Maintainer: zhaonan
+Description: 尝试保存 apt 缓存目录下所有 deb
+SileoDepiction: https://invalidunit.github.io/sileodepiction/com.nan.givemedeb/js.json
+Icon: https://invalidunit.github.io/sileodepiction/Default/image_fix.png
+Filename: debs/com.nan.givemedeb_0.1.4_iphoneos-arm64e.deb
+Size: 2036
+MD5sum: 6174f64784a2aef2dbbc4a1814a3d5f3
+SHA1: 3a6854fac33241170b81b1f0e8d9543305addfa6
+SHA256: ee179a5ec15702164da4c530b55ad66546d56c55999138b586be572ec155a752
+
+Package: com.netskao.wcabtestapnsheadimg
+Name: WCABTestApnsHeadImg
+Depends: mobilesubstrate, firmware (>= 15.0)
+Conflicts: com.netskao.wechatnotiavatar
+Description: WeChat Enable Apns Show Message Head Image, Only 8.0.67+
+Author: Netskao
+Maintainer: Nets
+Section: Netskao-Tweaks
+Architecture: iphoneos-arm64
+Version: 1.1-1
+Installed-Size: 72
+Filename: debs/com.netskao.wcabtestapnsheadimg_1.1-1_iphoneos-arm64.deb
+Size: 2196
+MD5sum: 0ccc7e1f844190546ce2b5a6acadc04d
+SHA1: 76abb6ba7b8a507b57118e9c3abdf835c292a0e3
+SHA256: ee16e2fbee41ef74074a21cbccbc005539da29735e7cc3a2fb401e8a269eae0f
+
+Package: com.netskao.wechatnotiavatars
+Name: WeChatNotiAvatar 微信头像
+Depends: firmware (>= 15.0), firmware (<< 17.0), mobilesubstrate
+Maintainer: Nets
+Author: Netskao
+Section: Netskao-Tweaks
+Architecture: iphoneos-arm64e
+Version: 1.3-1
+Installed-Size: 2336
+Description: 让微信消息通知显示微信好友头像
+icon: https://TrollStoreX.Github.io/sileodepiction/WeChatNotiAvatar/icon.png
+SileoDepiction: https://TrollStoreX.Github.io/sileodepiction/WeChatNotiAvatar/js.json
+Pre-Depends: rootless-compat(>= 0.9)
+Filename: debs/com.netskao.wechatnotiavatars_1.3-1_iphoneos-arm64e.deb
+Size: 341576
+MD5sum: 680bd6e0fb3649b0e5a9b00705b376fb
+SHA1: b7b6b8985f1175a73595672221697356a075a124
+SHA256: 8e3180a3ea18cc4a5a4fdd9ffbcaa936445bcc0cc4fb88c4395ae84b9a6eb574
+
+Package: com.wkk.gaodehook
+Name: 高德地图NoAds
+Description: 去开屏和部分豆腐块广告，测试版本：16.8.6，接大量冷门热门app定制去广告/去更新提示/精简app等业务。联系qq：1772773799（如果源内某些去广告插件下载deb安装不生效，请选择用TrollFools注入）
+Maintainer: wkk
+Author: wkk
+Section: 去广告
+Depends: mobilesubstrate (>= 0.9.5000)
+Architecture: iphoneos-arm64e
+Version: 1.0-9
+Installed-Size: 400
+Icon: https://s1.imagehub.cc/images/2025/02/06/40c726a175b0b0a82d1fbc1c0c309be8.png
+Pre-Depends: rootless-compat(>= 0.9)
+Filename: debs/com.wkk.gaodehook_1.0-9_iphoneos-arm64e.deb
+Size: 6084
+MD5sum: 81eb594c11b3a8e4fee357c7d189dfab
+SHA1: 73a891758f2f150842f5960be5b1aa802febdcec
+SHA256: 09f9a4c5a071d99a1370b5728e2635f6ba462cebe3bd153a34d8656446424009
+
+Package: com.zooah.swipedeck
+Name: SwipeDeck - 快捷助手
+Description: Quick action panel accessible by swiping up from the bottom-right corner.
+             Customizable buttons for Resping, WeChat Pay, Alipay, Lock Screen, Calculator, and more.
+Maintainer: zooah212
+Author: zooah212
+Section: Tweaks
+Depends: firmware (>= 15.0), preferenceloader
+Architecture: iphoneos-arm64e
+Version: 0.6.8-3
+Installed-Size: 8400
+Pre-Depends: rootless-compat(>= 0.9)
+SileoDepiction: https://huayuarc.github.io/sileodepiction/swipedeck/swipedeck.json
+icon: https://huayuarc.github.io/icon/swipedeck.png
+Filename: debs/com.zooah.swipedeck_0.6.8-3_iphoneos-arm64e.deb
+Size: 2643180
+MD5sum: b41c31c51da672c0dc38eb0bd786f813
+SHA1: 56c4c183e2c0402ef6c40602aff5992b6ec482cd
+SHA256: 302967068d2ca8b32345c79cd23870656b1eda28a1b48cdccd737c3c31a3d652
+
+Package: wiki.qaq.irisin
+Name: Irisin
+Version: 4.5.6
+Architecture: iphoneos-arm64e
+Description: Modern package manager for roothide custom firmware
+ Browse your repositories, install and remove packages, keep tweaks updated
+ and read every depiction, on iPhone and iPad. The app runs without root;
+ installs go through a small on-demand root daemon whose helper installs
+ packages natively and registers apps with LaunchServices itself. No dpkg,
+ no uicache.
+Icon: https://lakr233.github.io/Irisin/icon.png
+Depiction: https://lakr233.github.io/Irisin/
+SileoDepiction: https://lakr233.github.io/Irisin/depiction.json
+Homepage: https://github.com/Lakr233/Irisin
+Maintainer: OwnGoal Studio <no-reply@owngoal.dev>
+Author: OwnGoal Studio <no-reply@owngoal.dev>
+Section: Applications
+Priority: optional
+Depends: firmware (>= 16.0)
+Installed-Size: 18124
+Filename: debs/wiki.qaq.irisin_4.5.6_iphoneos-arm64e.deb
+Size: 5435432
+MD5sum: 181bc9c92d0793e7f33f31e07c0ee729
+SHA1: 75bfe7a3da1d72c4251de2c96bd9d7cf893ad229
+SHA256: 2adfd49fe574537d338fe0b9e2c3cec2e8b453dd78d413f83627d5d1ed92ad16
+
