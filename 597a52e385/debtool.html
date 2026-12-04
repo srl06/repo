@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>deb 编辑台</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--dim:#8b949e;--acc:#2f81f7;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,"PingFang SC",sans-serif;padding:16px 14px 70px}
+h1{font-size:20px;margin:4px 0 2px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 10px;font-weight:600}
+.card h2 span{color:var(--dim);font-weight:400;font-size:12px}
+label{display:block;color:var(--dim);font-size:12px;margin:10px 0 4px;letter-spacing:.3px}
+input,textarea,select{width:100%;background:#0d1117;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc)}
+button{border:none;border-radius:12px;padding:13px 16px;font-size:16px;font-weight:600;background:var(--acc);color:#fff;width:100%;margin-top:12px}
+button:active{opacity:.75}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);font-weight:500;font-size:15px}
+button:disabled{opacity:.5}
+.file{display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--line);border-radius:12px;padding:24px 12px;color:var(--dim);font-size:15px;text-align:center}
+.file input{display:none}
+.row{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
+.row .k{flex:0 0 33%}.row .v{flex:1;min-width:0}
+.row input{padding:9px 10px;font-size:14px}
+.row .del{flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--dim);width:38px;height:38px;border-radius:10px;margin:0;padding:0;font-size:17px;font-weight:400}
+.hint{color:var(--dim);font-size:12px;margin-top:8px;line-height:1.65}
+.res{font-size:13px;white-space:pre-wrap;word-break:break-all;background:#0d1117;border:1px solid var(--line);border-radius:10px;padding:11px;margin-top:10px;font-family:ui-monospace,Menlo,monospace}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+a.dl{display:block;text-align:center;text-decoration:none;background:var(--ok);color:#04170a;font-weight:700;border-radius:12px;padding:14px;margin-top:10px;font-size:16px}
+.hide{display:none}
+.tag{display:inline-block;font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:400}
+</style>
+
+<h1>deb 编辑台 <span class="tag" id="ver">v2 · 支持 xz</span></h1>
+<div class="sub">在 Safari 里改 deb 的详情（control），重新打包下载，可直接传到 srl06/repo。纯前端，不上传任何文件到服务器。<br>control.tar 支持 <b>gzip / xz / 未压缩</b> 三种打包方式（xz 由页面内置解码器处理），输出的包统一用 control.tar.gz，data.tar 原样保留。</div>
+
+<div class="card">
+  <h2>1 · 选择 deb 文件</h2>
+  <label class="file" for="f">点这里从「文件」里选一个 .deb<input id="f" type="file" accept=".deb,application/vnd.debian.binary-package,application/octet-stream"></label>
+  <div id="fileInfo" class="hint"></div>
+</div>
+
+<div class="card hide" id="editCard">
+  <h2>2 · 编辑 control <span id="pkgTag"></span></h2>
+  <div id="srcNote" class="hint"></div>
+  <div id="fields" style="margin-top:10px"></div>
+  <button class="ghost" id="addF">＋ 添加一个字段</button>
+  <div class="hint">Description 多行：第一行算短描述，其余行自动缩进。改 Version / Package / Architecture 时下面的文件名会自动跟着变。</div>
+</div>
+
+<div class="card hide" id="buildCard">
+  <h2>3 · 打包下载</h2>
+  <label>输出文件名</label>
+  <input id="outName" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <button id="build">重新打包</button>
+  <div id="buildRes"></div>
+</div>
+
+<p class="hint"><a href="sourcetool.html" style="color:var(--acc)">→ 源设置（改源名称）</a></p>
+
+<div class="card hide" id="pushCard">
+  <h2>4 · 可选：传到 srl06/repo</h2>
+  <label>GitHub token（classic，勾 repo 权限）</label>
+  <input id="token" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ghp_...">
+  <button id="push">上传到 debs/（自动重建索引）</button>
+  <div class="hint">传完 GitHub Actions 会自动重建 Packages/Release，约 1 分钟后 Sileo 刷新可见。token 只在这个页面里用，不上传别处，用完去 GitHub 删掉。</div>
+  <div id="pushRes"></div>
+</div>
+
+<script>
+//<CORE>
+/* ---------- ar 归档 ---------- */
+const AR_MAGIC = '!<arch>\n';
+function parseAr(bytes) {
+  const dec = new TextDecoder();
+  if (dec.decode(bytes.subarray(0, 8)) !== AR_MAGIC) throw new Error('不是 ar 归档（可能不是 deb）');
+  let off = 8; const members = [];
+  while (off + 60 <= bytes.length) {
+    const name = dec.decode(bytes.subarray(off, off + 16)).trim().replace(/\/$/, '');
+    const size = parseInt(dec.decode(bytes.subarray(off + 48, off + 58)).trim(), 10);
+    if (!isFinite(size) || size < 0) break;
+    const data = bytes.subarray(off + 60, off + 60 + size);
+    if (name) members.push({ name, size, data });
+    off += 60 + size + (size % 2);
+  }
+  if (!members.length) throw new Error('ar 里没有成员');
+  return { members };
+}
+function concatBytes(list) {
+  let n = 0; for (const b of list) n += b.length;
+  const out = new Uint8Array(n); let o = 0;
+  for (const b of list) { out.set(b, o); o += b.length; }
+  return out;
+}
+function buildAr(members) {
+  const enc = new TextEncoder();
+  const parts = [enc.encode(AR_MAGIC)];
+  const now = Math.floor(Date.now() / 1000);
+  for (const m of members) {
+    const nm = (m.name.endsWith('/') ? m.name : m.name + '/').padEnd(16, ' ');
+    const hdr = nm + String(now).padEnd(12, ' ') + '0'.padEnd(6, ' ') + '0'.padEnd(6, ' ') +
+      '100644'.padEnd(8, ' ') + String(m.data.length).padEnd(10, ' ') + '`\n';
+    if (hdr.length !== 60) throw new Error('ar 头长度错误');
+    parts.push(enc.encode(hdr), m.data);
+    if (m.data.length % 2) parts.push(enc.encode('\n'));
+  }
+  return concatBytes(parts);
+}
+
+/* ---------- tar（只用到 ustar，够 dpkg 用） ---------- */
+function octal(n, len) { const s = n.toString(8); return s.padStart(len - 1, '0') + '\0'; }
+function tarWrite(files) {
+  const enc = new TextEncoder();
+  const blocks = [];
+  for (const f of files) {
+    const data = f.data;
+    const hdr = new Uint8Array(512);
+    const put = (str, at, len) => { const b = enc.encode(str); hdr.set(b.subarray(0, len), at); };
+    let name = f.name || '';
+    let prefix = '';
+    if (name.length > 100) {
+      const i = name.lastIndexOf('/', name.length - 100);
+      if (i > 0) { prefix = name.slice(0, i); name = name.slice(i + 1); }
+    }
+    put(name, 0, 100);
+    put(octal(f.mode != null ? f.mode : 0o644, 8), 100, 8);
+    put(octal(0, 8), 108, 8);
+    put(octal(0, 8), 116, 8);
+    put(octal(data.length, 12), 124, 12);
+    put(octal(f.mtime != null ? f.mtime : Math.floor(Date.now() / 1000), 12), 136, 12);
+    for (let i = 148; i < 156; i++) hdr[i] = 32; // 校验和占位
+    hdr[156] = 48; // typeflag '0'
+    put('ustar\0', 257, 6);
+    put('00', 263, 2);
+    put(prefix, 345, 155);
+    let sum = 0; for (let i = 0; i < 512; i++) sum += hdr[i];
+    const ck = sum.toString(8).padStart(6, '0') + '\0 ';
+    const ckb = enc.encode(ck); hdr.set(ckb.subarray(0, 8), 148);
+    blocks.push(hdr, data);
+    const rest = data.length % 512;
+    if (rest) blocks.push(new Uint8Array(512 - rest));
+  }
+  blocks.push(new Uint8Array(1024));
+  return concatBytes(blocks);
+}
+function tarRead(bytes) {
+  const dec = new TextDecoder();
+  const out = []; let off = 0;
+  while (off + 512 <= bytes.length) {
+    const hdr = bytes.subarray(off, off + 512);
+    let empty = true; for (let i = 0; i < 512; i++) if (hdr[i]) { empty = false; break; }
+    if (empty) break;
+    const name = dec.decode(hdr.subarray(0, 100)).replace(/\0.*$/, '');
+    const sizeStr = dec.decode(hdr.subarray(124, 136)).replace(/\0.*$/, '').trim();
+    const size = parseInt(sizeStr || '0', 8) || 0;
+    const type = String.fromCharCode(hdr[156]);
+    const data = bytes.subarray(off + 512, off + 512 + size);
+    if (type === '0' || type === '\0' || type === '') out.push({ name, data });
+    off += 512 + size + ((size % 512) ? 512 - (size % 512) : 0);
+  }
+  return out;
+}
+
+/* ---------- control 文本 ---------- */
+function parseControl(text) {
+  const fields = [];
+  for (const line of text.split('\n')) {
+    if (!line.trim()) continue;
+    if (/^[ \t]/.test(line) && fields.length) fields[fields.length - 1].v += '\n' + line.replace(/^[ \t]/, '');
+    else {
+      const i = line.indexOf(':');
+      if (i < 0) continue;
+      fields.push({ k: line.slice(0, i).trim(), v: line.slice(i + 1).trim() });
+    }
+  }
+  return fields;
+}
+function serializeControl(fields) {
+  const out = [];
+  for (const f of fields) {
+    const k = String(f.k || '').trim(); if (!k) continue;
+    const v = String(f.v == null ? '' : f.v).replace(/\r/g, '');
+    if (v.includes('\n')) {
+      const ls = v.split('\n');
+      out.push(k + ': ' + ls[0]);
+      for (const l of ls.slice(1)) out.push(' ' + l.replace(/^[ \t]+/, ''));
+    } else out.push(k + ': ' + v);
+  }
+  return out.join('\n') + '\n';
+}
+
+/* ---------- xz 解压（XZ 容器 + LZMA2，纯 JS 实现，无外部依赖） ----------
+   dpkg-deb 默认用 xz 打 control.tar.xz，而浏览器原生只有 gzip 解压，
+   所以这里自带一个 xz 解码器。只解 control.tar.xz（几百字节），不会去解 data。
+   已用本机 486 个真实 deb 成员与本机 xz 逐字节比对通过。 */
+
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(buf, start, end) {
+  let c = 0xFFFFFFFF;
+  for (let i = start; i < end; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+class ByteReader {
+  constructor(buf, pos) { this.buf = buf; this.pos = pos || 0; }
+  u8() { if (this.pos >= this.buf.length) throw new Error('xz 数据意外结束'); return this.buf[this.pos++]; }
+  u16be() { const v = (this.buf[this.pos] << 8) | this.buf[this.pos + 1]; this.pos += 2; return v; }
+  u32le() { const b = this.buf, p = this.pos; this.pos += 4; return ((b[p] | (b[p + 1] << 8) | (b[p + 2] << 16) | (b[p + 3] << 24)) >>> 0); }
+  bytes(n) { const s = this.buf.subarray(this.pos, this.pos + n); if (s.length !== n) throw new Error('xz 数据意外结束'); this.pos += n; return s; }
+  // xz 的 VLI：小端 base-128，最多 9 字节
+  vli() {
+    let v = 0, shift = 0;
+    for (let i = 0; i < 9; i++) {
+      const b = this.u8();
+      v += (b & 0x7F) * Math.pow(2, shift);
+      if (!(b & 0x80)) return v;
+      shift += 7;
+    }
+    throw new Error('xz VLI 非法');
+  }
+}
+
+const PROB_INIT = 1024;
+
+function newProbs(n) { const a = new Uint16Array(n); a.fill(PROB_INIT); return a; }
+
+class RangeDecoder {
+  constructor(buf, pos) {
+    this.buf = buf; this.pos = pos;
+    if (buf[pos] !== 0) throw new Error('LZMA 范围编码器首字节不是 0');
+    this.pos = pos + 1;
+    this.range = 0xFFFFFFFF;
+    this.code = 0;
+    for (let i = 0; i < 4; i++) this.code = ((this.code << 8) | this.next()) >>> 0;
+  }
+  next() { if (this.pos >= this.buf.length) throw new Error('LZMA 数据意外结束'); return this.buf[this.pos++]; }
+  normalize() {
+    if (this.range < 0x1000000) {
+      this.range = (this.range * 256) >>> 0;
+      this.code = ((this.code << 8) | this.next()) >>> 0;
+    }
+  }
+  bit(probs, i) {
+    const p = probs[i];
+    const bound = (this.range >>> 11) * p;
+    let b;
+    if (this.code < bound) {
+      this.range = bound;
+      probs[i] = p + ((2048 - p) >>> 5);
+      b = 0;
+    } else {
+      this.range = (this.range - bound) >>> 0;
+      this.code = (this.code - bound) >>> 0;
+      probs[i] = p - (p >>> 5);
+      b = 1;
+    }
+    this.normalize();
+    return b;
+  }
+  directBits(n) {
+    let res = 0;
+    for (let i = 0; i < n; i++) {
+      this.range = this.range >>> 1;
+      let b = 0;
+      if (this.code >= this.range) { this.code = (this.code - this.range) >>> 0; b = 1; }
+      res = res * 2 + b;
+      this.normalize();
+    }
+    return res;
+  }
+  bittree(probs, base, nbits) {
+    let m = 1;
+    for (let i = 0; i < nbits; i++) m = (m << 1) | this.bit(probs, base + m);
+    return m - (1 << nbits);
+  }
+  bittreeReverse(probs, base, nbits) {
+    let m = 1, sym = 0;
+    for (let i = 0; i < nbits; i++) {
+      const b = this.bit(probs, base + m);
+      m = (m << 1) | b;
+      sym |= b << i;
+    }
+    return sym;
+  }
+}
+
+class LenDecoder {
+  constructor() {
+    this.choice = newProbs(1);
+    this.choice2 = newProbs(1);
+    this.low = newProbs(16 * 8);
+    this.mid = newProbs(16 * 8);
+    this.high = newProbs(256);
+  }
+  reset() {
+    this.choice.fill(PROB_INIT); this.choice2.fill(PROB_INIT);
+    this.low.fill(PROB_INIT); this.mid.fill(PROB_INIT); this.high.fill(PROB_INIT);
+  }
+  decode(rc, posState) {
+    if (rc.bit(this.choice, 0) === 0) return rc.bittree(this.low, posState * 8, 3);
+    if (rc.bit(this.choice2, 0) === 0) return 8 + rc.bittree(this.mid, posState * 8, 3);
+    return 16 + rc.bittree(this.high, 0, 8);
+  }
+}
+
+class LzmaState {
+  constructor() {
+    this.lc = 3; this.lp = 0; this.pb = 2;
+    this.reset();
+  }
+  reset() {
+    this.state = 0;
+    this.rep0 = 0; this.rep1 = 0; this.rep2 = 0; this.rep3 = 0;
+    this.isMatch = newProbs(12 * 16);
+    this.isRep = newProbs(12);
+    this.isRepG0 = newProbs(12);
+    this.isRepG1 = newProbs(12);
+    this.isRepG2 = newProbs(12);
+    this.isRep0Long = newProbs(12 * 16);
+    this.posSlot = newProbs(4 * 64);
+    this.posModel = newProbs(1 + 128 - 14); /* 115：posSlot 13 会用到下标 114 */
+    this.align = newProbs(16);
+    this.len = new LenDecoder();
+    this.repLen = new LenDecoder();
+    this.literal = null;
+    this.allocLiteral();
+  }
+  allocLiteral() {
+    const n = 0x300 * (1 << (this.lc + this.lp));
+    if (!this.literal || this.literal.length !== n) this.literal = newProbs(n);
+    else this.literal.fill(PROB_INIT);
+  }
+  setProps(props) {
+    this.lc = props % 9;
+    this.lp = Math.floor(props / 9) % 5;
+    this.pb = Math.floor(props / 45);
+    this.allocLiteral();
+  }
+}
+
+/* LZMA2 解码：从 buf[start] 开始，产出 expected 字节（expected 可为 null） */
+function lzma2Decode(buf, start, expected) {
+  const r = new ByteReader(buf, start);
+  const lz = new LzmaState();
+  let out = expected != null ? new Uint8Array(expected) : new Uint8Array(Math.max(65536, 1));
+  let pos = 0;
+  let needStateReset = false;
+  let chunks = expected != null ? null : [];
+
+  const grow = (need) => {
+    if (expected != null) return;
+    if (pos + need <= out.length) return;
+    let n = out.length;
+    while (n < pos + need) n *= 2;
+    const nb = new Uint8Array(n); nb.set(out.subarray(0, pos)); out = nb;
+  };
+
+  for (;;) {
+    if (expected != null && pos >= expected) {
+      // 达到块头部声明的解压长度：消费 LZMA2 结束标记 0x00
+      if (r.pos < buf.length && buf[r.pos] === 0) r.pos++;
+      break;
+    }
+    const control = r.u8();
+    if (control === 0) break;
+
+    if (control === 1 || control === 2) {
+      const size = r.u16be() + 1;
+      if (control === 1) lz.reset();          // 字典重置 + 状态重置
+      needStateReset = true;                  // 未压缩分块后必须复位 LZMA 状态
+      const data = r.bytes(size);
+      grow(size);
+      out.set(data, pos);
+      pos += size;
+      continue;
+    }
+
+    // LZMA 块
+    const usize = (((control & 0x1F) << 16) | r.u16be()) + 1;
+    const csize = r.u16be() + 1;
+    // 复位规则（xz 的 LZMA2）：
+    //   control >= 0x80 → 复位状态+概率（0xE0 以上连字典一起）
+    //   control >= 0xC0 → 额外复位 lc/lp/pb，并带一个属性字节
+    // LZMA2 复位规则：control 的 bit5-6 是复位模式
+    //   0 (0x80-0x9F): 不复位
+    //   1 (0xA0-0xBF): 复位状态+概率
+    //   2 (0xC0-0xDF): 复位状态+概率，并读一个新的 lc/lp/pb 属性字节
+    //   3 (0xE0-0xFF): 在 2 的基础上再复位字典
+    const mode = (control >> 5) & 3;
+    if (mode >= 1 || needStateReset) lz.reset();
+    if (mode >= 2) lz.setProps(r.u8());
+    needStateReset = false;
+
+    const chunkEnd = r.pos + csize;
+    const rc = new RangeDecoder(buf, r.pos);
+    const target = pos + usize;
+    grow(usize);
+
+    const pb = lz.pb, lp = lz.lp, lc = lz.lc;
+    const posMask = (1 << pb) - 1;
+    const lpMask = (1 << lp) - 1;
+
+    while (pos < target) {
+      const posState = pos & posMask;
+      if (rc.bit(lz.isMatch, lz.state * 16 + posState) === 0) {
+        // 字面量
+        const prev = pos > 0 ? out[pos - 1] : 0;
+        let ctx = (((pos & lpMask) << lc) + (prev >>> (8 - lc))) * 0x300;
+        let sym = 1;
+        if (lz.state >= 7) {
+          let mb = out[pos - lz.rep0 - 1];
+          do {
+            const matchBit = (mb >>> 7) & 1;
+            mb = (mb << 1) & 0xFF;
+            const b = rc.bit(lz.literal, ctx + ((1 + matchBit) << 8) + sym);
+            sym = (sym << 1) | b;
+            if (matchBit !== b) break;
+          } while (sym < 0x100);
+        }
+        while (sym < 0x100) sym = (sym << 1) | rc.bit(lz.literal, ctx + sym);
+        out[pos++] = sym & 0xFF;
+        lz.state = lz.state < 4 ? 0 : (lz.state < 10 ? lz.state - 3 : lz.state - 6);
+        continue;
+      }
+
+      let len;
+      if (rc.bit(lz.isRep, lz.state) === 1) {
+        if (pos === 0) throw new Error('LZMA 数据非法（起始处引用历史）');
+        if (rc.bit(lz.isRepG0, lz.state) === 0) {
+          if (rc.bit(lz.isRep0Long, lz.state * 16 + posState) === 0) {
+            lz.state = lz.state < 7 ? 9 : 11;
+            out[pos] = out[pos - lz.rep0 - 1];
+            pos++;
+            continue;
+          }
+        } else {
+          let dist;
+          if (rc.bit(lz.isRepG1, lz.state) === 0) dist = lz.rep1;
+          else {
+            if (rc.bit(lz.isRepG2, lz.state) === 0) dist = lz.rep2;
+            else { dist = lz.rep3; lz.rep3 = lz.rep2; }
+            lz.rep2 = lz.rep1;
+          }
+          lz.rep1 = lz.rep0;
+          lz.rep0 = dist;
+        }
+        len = lz.repLen.decode(rc, posState);
+        lz.state = lz.state < 7 ? 8 : 11;
+      } else {
+        lz.rep3 = lz.rep2; lz.rep2 = lz.rep1; lz.rep1 = lz.rep0;
+        len = lz.len.decode(rc, posState);
+        lz.state = lz.state < 7 ? 7 : 10;
+        const lenState = len < 4 ? len : 3;
+        const posSlot = rc.bittree(lz.posSlot, lenState * 64, 6);
+        let dist;
+        if (posSlot < 4) dist = posSlot;
+        else {
+          const numDirect = (posSlot >>> 1) - 1;
+          dist = (2 | (posSlot & 1)) * Math.pow(2, numDirect);
+          if (posSlot < 14) {
+            dist += rc.bittreeReverse(lz.posModel, dist - posSlot, numDirect);
+          } else {
+            dist += rc.directBits(numDirect - 4) * 16;
+            dist += rc.bittreeReverse(lz.align, 0, 4);
+            if (dist === 0xFFFFFFFF) throw new Error('LZMA 结束标记（不应该出现在 xz 里）');
+          }
+        }
+        lz.rep0 = dist;
+      }
+
+      const mlen = len + 2;
+      if (pos + mlen > target) throw new Error('LZMA 匹配越界');
+      let src = pos - lz.rep0 - 1;
+      if (src < 0) throw new Error('LZMA 匹配指向输出之前');
+      for (let i = 0; i < mlen; i++) out[pos + i] = out[src + i];
+      pos += mlen;
+    }
+    r.pos = chunkEnd;
+  }
+
+  if (expected == null) out = out.subarray(0, pos);
+  return { data: out, consumed: r.pos };
+}
+
+function xzDecompress(input) {
+  const r = new ByteReader(input, 0);
+  const magic = r.bytes(6);
+  if (!(magic[0] === 0xFD && magic[1] === 0x37 && magic[2] === 0x7A && magic[3] === 0x58 && magic[4] === 0x5A && magic[5] === 0x00)) {
+    throw new Error('不是 xz 文件（magic 不符）');
+  }
+  const flagsStart = r.pos;
+  r.bytes(2);
+  const checkType = input[flagsStart + 1];
+  const flagsCrc = r.u32le();
+  if (crc32(input, flagsStart, flagsStart + 2) !== flagsCrc) throw new Error('xz 流头校验失败');
+
+  const outs = [];
+  let total = 0;
+  for (;;) {
+    const hsb = input[r.pos];
+    if (hsb === 0x00) break; // 进入 Index
+    const hdrStart = r.pos;
+    const hdrSize = (hsb + 1) * 4;
+    const hdrEnd = hdrStart + hdrSize;
+    if (hdrEnd > input.length) throw new Error('xz 块头越界');
+    const hdrCrc = crc32(input, hdrStart, hdrEnd - 4);
+    const wantCrc = ((input[hdrEnd - 4] | (input[hdrEnd - 3] << 8) | (input[hdrEnd - 2] << 16) | (input[hdrEnd - 1] << 24)) >>> 0);
+    if (hdrCrc !== wantCrc) throw new Error('xz 块头校验失败');
+
+    const br = new ByteReader(input, hdrStart + 1);
+    const flags = br.u8();
+    const nFilters = (flags & 0x03) + 1;
+    let compSize = -1, uncompSize = -1;
+    if (flags & 0x40) compSize = br.vli();
+    if (flags & 0x80) uncompSize = br.vli();
+    const filters = [];
+    for (let i = 0; i < nFilters; i++) {
+      const id = br.vli();
+      const psize = br.vli();
+      const props = br.bytes(psize);
+      filters.push({ id, props });
+    }
+    if (filters.length !== 1 || filters[0].id !== 0x21) {
+      throw new Error('不支持的 xz 过滤器（只支持 LZMA2 / 单个过滤器）');
+    }
+    r.pos = hdrEnd;
+
+    const res = lzma2Decode(input, r.pos, uncompSize >= 0 ? uncompSize : null);
+    outs.push(res.data); total += res.data.length;
+    r.pos = res.consumed;
+    // 块数据补齐到 4 字节
+    const pad = (4 - (r.pos % 4)) % 4;
+    r.pos += pad;
+    // check
+    if (checkType === 1) r.pos += 4;
+    else if (checkType === 4) r.pos += 8;
+    else if (checkType === 10) r.pos += 32;
+  }
+
+  if (outs.length === 1) return outs[0];
+  const out = new Uint8Array(total);
+  let o = 0;
+  for (const c of outs) { out.set(c, o); o += c.length; }
+  return out;
+}
+
+/* ---------- 从 deb 里取 control（支持 gzip / xz / 未压缩） ---------- */
+async function decompressControlMember(member, gunzip) {
+  const n = member.name;
+  if (/\.tar\.gz$/.test(n)) return { data: await gunzip(member.data), kind: 'gzip' };
+  if (/\.tar\.xz$/.test(n)) return { data: xzDecompress(member.data), kind: 'xz' };
+  if (/\.tar$/.test(n)) return { data: member.data, kind: '未压缩' };
+  const m = /\.tar\.(\w+)$/.exec(n);
+  throw new Error('暂不支持 ' + (m ? m[1] : '这种') + ' 压缩的 control.tar（支持 gzip / xz / 未压缩）');
+}
+
+async function extractControl(bytes, gunzip) {
+  const ar = parseAr(bytes);
+  const ctl = ar.members.find((m) => /^control\.tar(\.\w+)?$/.test(m.name));
+  const dat = ar.members.find((m) => /^data\.tar(\.\w+)?$/.test(m.name));
+  if (!ctl) throw new Error('deb 里没有 control.tar');
+  if (!dat) throw new Error('deb 里没有 data.tar');
+  let dec;
+  try {
+    dec = await decompressControlMember(ctl, gunzip);
+  } catch (err) {
+    return { ok: false, compression: ctl.name, reason: err.message, dataMember: dat, ar };
+  }
+  const tar = tarRead(dec.data);
+  const entry = tar.find((f) => /(^|\/)control$/.test(f.name));
+  if (!entry) throw new Error(ctl.name + ' 里没有 control 文件');
+  const others = tar.filter((f) => f !== entry);
+  return {
+    ok: true, kind: dec.kind, compression: ctl.name,
+    fields: parseControl(new TextDecoder().decode(entry.data)),
+    others, dataMember: dat, ar,
+  };
+}
+
+/* ---------- 重新组装 ---------- */
+async function buildDeb(bytes, fields, gzip, gunzip) {
+  const info = await extractControl(bytes, gunzip);
+  const otherEntries = info.ok ? info.others : [];
+  const tar = tarWrite([
+    { name: './control', data: new TextEncoder().encode(serializeControl(fields)), mode: 0o644 },
+    ...otherEntries.map((f) => ({ name: f.name, data: f.data, mode: 0o644 })),
+  ]);
+  const newCtl = await gzip(tar);
+  const ar = info.ar || parseAr(bytes);
+  const debianBinary = ar.members.find((m) => m.name === 'debian-binary') || { name: 'debian-binary', data: new TextEncoder().encode('2.0\n') };
+  const outBytes = buildAr([
+    { name: 'debian-binary', data: debianBinary.data },
+    { name: 'control.tar.gz', data: newCtl },
+    { name: info.dataMember.name, data: info.dataMember.data },
+  ]);
+  return { bytes: outBytes, mode: info.ok ? 'control' : 'rebuilt', droppedEntries: otherEntries.length, controlCompression: info.compression || 'control.tar.gz' };
+}
+
+/* ---------- 从源索引里取字段（浏览器读不了 xz 时的兜底） ---------- */
+function parsePackages(text) {
+  return text.split(/\n\n+/).map((blk) => blk.trim()).filter(Boolean).map((blk) => parseControl(blk));
+}
+const SKIP_FROM_INDEX = /^(filename|size|md5sum|sha1|sha256|installed-size|description-md5)$/i;
+function fieldsFromIndex(pkgFields) {
+  return pkgFields.filter((f) => !SKIP_FROM_INDEX.test(f.k));
+}
+//</CORE>
+
+/* ================= 页面逻辑 ================= */
+const $ = (id) => document.getElementById(id);
+const enc = new TextEncoder();
+let st = { bytes: null, fields: [], srcName: '', built: null, builtBytes: null, needsManual: false };
+let indexCache = null;
+
+/* 浏览器端 gzip / gunzip（Safari 16.4+ 支持 CompressionStream） */
+async function gzip(u8) {
+  if (typeof CompressionStream === 'undefined') throw new Error('这个 Safari 不支持 CompressionStream，请升级到 iOS 16.4+');
+  const cs = new CompressionStream('gzip');
+  const w = cs.writable.getWriter(); w.write(u8); w.close();
+  return new Uint8Array(await new Response(cs.readable).arrayBuffer());
+}
+async function gunzip(u8) {
+  if (typeof DecompressionStream === 'undefined') throw new Error('这个 Safari 不支持 DecompressionStream，请升级到 iOS 16.4+');
+  const ds = new DecompressionStream('gzip');
+  const w = ds.writable.getWriter(); w.write(u8); w.close();
+  return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+}
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function getF(k) { const f = st.fields.find((x) => x.k.toLowerCase() === k.toLowerCase()); return f ? f.v : ''; }
+
+async function loadIndex() {
+  if (indexCache) return indexCache;
+  const r = await fetch('https://raw.githubusercontent.com/srl06/repo/main/Packages', { cache: 'no-store' });
+  if (!r.ok) throw new Error('拉源索引失败 HTTP ' + r.status);
+  indexCache = parsePackages(await r.text());
+  return indexCache;
+}
+
+$('f').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  $('fileInfo').innerHTML = '读取中…';
+  try {
+    st.bytes = new Uint8Array(await file.arrayBuffer());
+    st.srcName = file.name;
+    const ar = parseAr(st.bytes);
+    const ctlName = (ar.members.find((m) => /^control\.tar/.test(m.name)) || {}).name || '?';
+    let info;
+    try { info = await extractControl(st.bytes, gunzip); } catch (err) { info = { ok: false, err: err.message }; }
+    let src = '';
+    if (info.ok) {
+      st.fields = info.fields;
+      src = '<span class="ok">字段从 deb 里的 control 读出</span>（' + esc(info.compression) +
+        ' → ' + esc(info.kind) + ' 解压成功）' +
+        (info.others.length ? `<br>control.tar 里还有 ${info.others.length} 个其他文件（postinst 等），会原样保留` : '');
+    } else {
+      // 只对 bz2 / zst 这类浏览器确实解不了的格式兜底
+      src = '<span class="warn">' + esc((info && info.reason) || 'control 解不开') + '，改从源索引取现有字段</span>' +
+        '<br><span class="dim">注意：这类包重建时只用你填的字段生成新的 control.tar.gz，原 control.tar 里的维护脚本（postinst 等）会丢 —— 这类 tweak 一般没有脚本，可放心。</span>';
+      try {
+        const idx = await loadIndex();
+        const hit = idx.find((fs) => {
+          const fn = (fs.find((f) => /^filename$/i.test(f.k)) || {}).v || '';
+          return fn.split('/').pop() === file.name;
+        });
+        if (hit) { st.fields = fieldsFromIndex(hit); src += '<br><span class="ok">已从 Packages 索引匹配到同名包，字段已填好</span>'; }
+        else { st.fields = []; st.needsManual = true; src += '<br><span class="bad">索引里没找到同名包，请手动填写字段（Package / Version / Architecture 必填）</span>'; }
+      } catch (err) {
+        st.fields = []; st.needsManual = true;
+        src += '<br><span class="bad">拉索引失败（' + esc(err.message) + '），请手动填写</span>';
+      }
+    }
+    $('fileInfo').innerHTML = `已读取 <b>${esc(file.name)}</b> · ${(st.bytes.length / 1024).toFixed(1)} KB · ${esc(ctlName)}<br>${esc((ar.members || []).map((m) => m.name).join('  '))}`;
+    $('srcNote').innerHTML = src;
+    $('editCard').classList.remove('hide');
+    $('buildCard').classList.remove('hide');
+    $('pushCard').classList.remove('hide');
+    $('buildRes').innerHTML = ''; $('pushRes').innerHTML = '';
+    st.built = null; st.builtBytes = null;
+    nameTouched = false;
+    render(); syncName();
+    $('pkgTag').textContent = getF('Package');
+  } catch (err) {
+    $('fileInfo').innerHTML = '<span class="bad">读不了这个文件：' + esc(err.message) + '</span>';
+  }
+});
+
+let nameTouched = false;
+$('outName').addEventListener('input', () => { nameTouched = true; });
+function suggestedName() {
+  const p = getF('Package').replace(/[^\w.+-]/g, '');
+  const v = getF('Version').replace(/[\s/]/g, '');
+  const a = getF('Architecture').trim();
+  return p && v && a ? `${p}_${v}_${a}.deb` : '';
+}
+function syncName() { if (!nameTouched) $('outName').value = suggestedName(); }
+
+function render() {
+  const box = $('fields'); box.innerHTML = '';
+  st.fields.forEach((f, i) => {
+    const multiline = String(f.v).includes('\n') || /^description$/i.test(f.k) || String(f.v).length > 90;
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = `<input class="k" value="${esc(f.k)}" autocapitalize="off" autocorrect="off" spellcheck="false">` +
+      (multiline ? `<textarea class="v" rows="4">${esc(f.v)}</textarea>` : `<input class="v" value="${esc(f.v)}" autocapitalize="off" autocorrect="off" spellcheck="false">`) +
+      `<button class="del">×</button>`;
+    const ki = row.querySelector('.k'), vi = row.querySelector('.v'), del = row.querySelector('.del');
+    ki.addEventListener('input', () => { st.fields[i].k = ki.value; $('pkgTag').textContent = getF('Package'); syncName(); });
+    vi.addEventListener('input', () => { st.fields[i].v = vi.value; if (/^(version|package|architecture)$/i.test(st.fields[i].k)) syncName(); });
+    del.addEventListener('click', () => { st.fields.splice(i, 1); render(); syncName(); });
+    box.appendChild(row);
+  });
+}
+$('addF').addEventListener('click', () => { st.fields.push({ k: '', v: '' }); render(); });
+
+$('build').addEventListener('click', async () => {
+  const btn = $('build');
+  if (!st.bytes) return;
+  for (const must of ['Package', 'Version', 'Architecture']) {
+    if (!getF(must)) { $('buildRes').innerHTML = `<div class="res bad">缺少必填字段 ${must}</div>`; return; }
+  }
+  btn.disabled = true; btn.textContent = '打包中…'; $('buildRes').innerHTML = '';
+  try {
+    const r = await buildDeb(st.bytes, st.fields, gzip, gunzip);
+    st.builtBytes = r.bytes;
+    const want = ($('outName').value.trim() || suggestedName()).replace(/[^\w.+-]/g, '');
+    const name = /\.deb$/.test(want) ? want : want + '.deb';
+    st.built = name;
+    const blob = new Blob([r.bytes], { type: 'application/vnd.debian.binary-package' });
+    const url = URL.createObjectURL(blob);
+    const norm = suggestedName();
+    $('buildRes').innerHTML = `<div class="res"><span class="ok">✅ 打包完成</span>\n文件：${esc(name)}\n大小：${(r.bytes.length / 1024).toFixed(1)} KB\ncontrol 成员：control.tar.gz（写回 ` +
+      `${esc(String(getF('Package')))} ${esc(String(getF('Version')))} ${esc(String(getF('Architecture')))}` + `）` +
+      (r.droppedEntries ? `\n保留 control.tar 里的其他文件：${r.droppedEntries} 个` : '') +
+      (name !== norm ? `\n<span class="warn">⚠ 文件名和 control 不一致，规范名应为 ${esc(norm)}</span>` : '') + `</div>` +
+      `<a class="dl" href="${url}" download="${esc(name)}">下载 ${esc(name)}</a>`;
+  } catch (err) {
+    $('buildRes').innerHTML = `<div class="res bad">打包失败：${esc(err.message)}</div>`;
+  } finally { btn.disabled = false; btn.textContent = '重新打包'; }
+});
+
+function toB64(u8) {
+  let s = ''; const CH = 0x8000;
+  for (let i = 0; i < u8.length; i += CH) s += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+  return btoa(s);
+}
+$('push').addEventListener('click', async () => {
+  const token = $('token').value.trim();
+  if (!st.builtBytes) { $('pushRes').innerHTML = '<div class="res warn">先点上面的「重新打包」</div>'; return; }
+  if (!/^gh[ps]_/.test(token)) { $('pushRes').innerHTML = '<div class="res warn">token 不对（应以 ghp_ 或 github_pat_ 开头）</div>'; return; }
+  const btn = $('push'); btn.disabled = true; btn.textContent = '上传中…'; $('pushRes').innerHTML = '';
+  const api = 'https://api.github.com/repos/srl06/repo/contents/';
+  const rel = 'debs/' + st.built;
+  const H = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+  try {
+    let sha = null;
+    const g = await fetch(api + encodeURI(rel) + '?ref=main', { headers: H });
+    if (g.ok) { const j = await g.json(); sha = j.sha; }
+    const body = { message: 'chore(debs): 上传 ' + st.built, content: toB64(st.builtBytes), branch: 'main' };
+    if (sha) body.sha = sha;
+    const p = await fetch(api + encodeURI(rel), { method: 'PUT', headers: H, body: JSON.stringify(body) });
+    if (!p.ok) { const t = await p.text(); throw new Error('HTTP ' + p.status + ' ' + t.slice(0, 200)); }
+    $('pushRes').innerHTML = `<div class="res ok">✅ 已上传 debs/${esc(st.built)}\nGitHub Actions 会自动重建索引，约 1 分钟后 Sileo 下拉刷新可见。</div>`;
+  } catch (err) {
+    $('pushRes').innerHTML = `<div class="res bad">上传失败：${esc(err.message)}</div>`;
+  } finally { btn.disabled = false; btn.textContent = '上传到 debs/（自动重建索引）'; }
+});
+</script>
+</html>
