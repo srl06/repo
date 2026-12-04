@@ -134,6 +134,23 @@ MD5sum: cacbc6eaca55f02bca0f37f423ecb5f9
 SHA1: e7272a369d42c01e740bc828b5d4ca23fe6859da
 SHA256: 553b015feeb521d1e3ab7ae064c8589efcefebe9f3a80f75a6624437830fa170
 
+Package: com.srl06.zhilianzhaopinnoads
+Name: 智联招聘NoAds
+Description: 去掉智联招聘的开屏广告，已适配ios17.0
+Maintainer: srl06
+Author: srl06
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Tag: purpose::extension
+Architecture: iphoneos-arm64e
+Version: 0.1
+Installed-Size: 176
+Filename: debs/com.srl06.zhilianzhaopinnoads_0.1_iphoneos-arm64e.deb
+Size: 22636
+MD5sum: f9c7d6642d754c3692d7a7307fceb62a
+SHA1: c87adba292d4942603b8aff4927b4fb93c45518b
+SHA256: 7a625d20249f7a783bcfc54a2ce92e179533f40f64045a61d42e2ebe713e236c
+
 Package: com.wkk.gaodehook
 Name: 高德地图NoAds
 Description: 去开屏和部分豆腐块广告，测试版本：16.8.6，接大量冷门热门app定制去广告/去更新提示/精简app等业务。联系qq：1772773799（如果源内某些去广告插件下载deb安装不生效，请选择用TrollFools注入）
@@ -151,20 +168,4 @@ Size: 6084
 MD5sum: 81eb594c11b3a8e4fee357c7d189dfab
 SHA1: 73a891758f2f150842f5960be5b1aa802febdcec
 SHA256: 09f9a4c5a071d99a1370b5728e2635f6ba462cebe3bd153a34d8656446424009
-
-Package: com.zhilianzhaopinnoads
-Name: 智联招聘NoAds
-Description: 去掉智联招聘的开屏广告
-Maintainer: srl06
-Author: srl06
-Section: Tweaks
-Depends: mobilesubstrate (>= 0.9.5000)
-Tag: purpose::extension
-Architecture: iphoneos-arm64e
-Version: 0.1
-Filename: debs/com.zhilianzhaopinnoads_0.1_iphoneos-arm64e.deb
-Size: 14116
-MD5sum: 0d5fc4480536af8547b7a1d0d6efa59d
-SHA1: 3d69f83970905a4f4f524373ee170121ec1657ee
-SHA256: 817a4ff3f8140db3efe25d7fd3bebdc6885f0e7128ea3a21a6521f7f0b233e9e
 
