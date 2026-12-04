@@ -2,8 +2,6 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta name="referrer" content="no-referrer">
 <title>源设置</title>
 <style>
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--dim:#8b949e;--acc:#2f81f7;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
@@ -118,25 +116,25 @@ function serializeKV(fields) {
   return keys.map((k) => k + ': ' + fields[k]).join('\n') + '\n';
 }
 
-/* mkindex.sh 里生成 Release 的 printf：内容是用 \n 连接的转义串 */
-const RE_PRINTF = /printf\s+'([^']*)'\s*>\s*Release/;
-function parseMkindexRelease(sh) {
-  const m = String(sh).match(RE_PRINTF);
-  if (!m) return null;
-  const fields = {};
-  for (const part of m[1].split('\\n')) {
-    const i = part.indexOf(': ');
-    if (i > 0) fields[part.slice(0, i).trim()] = part.slice(i + 2).trim();
-  }
-  return fields;
-}
-function patchMkindex(sh, fields) {
-  const m = String(sh).match(RE_PRINTF);
-  if (!m) return null;
+/* 找 mkindex.sh 里「写 Release 的那段」。支持三种常见写法：
+     cat > Release <<'EOF' … EOF     （最稳，推荐）
+     printf '…' > Release            （撇号会打断字符串，容易出问题）
+     echo "…" > Release
+   一律重写成 heredoc：Release 内容里带撇号、引号、反斜杠都不会再打断 shell 语法。 */
+const RE_HEREDOC = /(^|\n)([ \t]*)(?:cat|tee)[ \t]+>[ \t]*Release[ \t]*<<-?[ \t]*(["']?)([A-Za-z_][A-Za-z0-9_]*)\3[ \t]*\r?\n[\s\S]*?\r?\n\4[ \t]*(?=\r?\n|$)/;
+const RE_ONE_LINE = /(^|\n)[ \t]*(?:printf|echo|cat)[ \t][^\n]*?>[ \t]*Release[ \t]*(?=\r?\n|$)/;
+const RE_MULTI_LINE = /(^|\n)[ \t]*(?:printf|echo|cat)[ \t][\s\S]*?>[ \t]*Release[ \t]*(?=\r?\n|$)/;
+
+function releaseBlock(fields) {
   const keys = ORDER.filter((k) => k in fields).concat(Object.keys(fields).filter((k) => !ORDER.includes(k)));
-  const body = keys.map((k) => k + ': ' + fields[k]).join('\\n') + '\\n';
-  const repl = "printf '" + body + "' > Release";
-  return sh.slice(0, m.index) + repl + sh.slice(m.index + m[0].length);
+  return "cat > Release <<'EOF'\n" + keys.map((k) => k + ': ' + fields[k]).join('\n') + '\nEOF';
+}
+
+function patchMkindex(sh, fields) {
+  sh = String(sh);
+  const m = sh.match(RE_HEREDOC) || sh.match(RE_ONE_LINE) || sh.match(RE_MULTI_LINE);
+  if (!m) return null;
+  return sh.slice(0, m.index) + m[1] + releaseBlock(fields) + sh.slice(m.index + m[0].length);
 }
 
 function patchIndexHtml(html, oldLabel, newLabel) {
@@ -152,8 +150,9 @@ function planChanges(files, fields, opt) {
   const relText = serializeKV(newRelease);
   if (relText !== files.Release) out.push({ path: 'Release', text: relText });
 
-  const mkText = patchMkindex(files['mkindex.sh'], Object.assign({}, parseMkindexRelease(files['mkindex.sh']) || oldRelease, fields));
-  if (mkText == null) throw new Error('mkindex.sh 里没找到 `printf \'…\' > Release`，这个仓库结构和预期不一样，请手动改');
+  const mkText = patchMkindex(files['mkindex.sh'], newRelease);
+  if (mkText == null) throw new Error('mkindex.sh 里找不到写 Release 的那句（cat > Release <<\'EOF\' 或 printf … > Release）。'
+    + '如果你刚手动改过它，可能是内容里的撇号/引号把字符串截断了，先在这个文件里看一下。');
   if (mkText !== files['mkindex.sh']) out.push({ path: 'mkindex.sh', text: mkText });
 
   if (opt && opt.syncIndex) {
