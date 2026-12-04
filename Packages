@@ -68,23 +68,6 @@ MD5sum: 6174f64784a2aef2dbbc4a1814a3d5f3
 SHA1: 3a6854fac33241170b81b1f0e8d9543305addfa6
 SHA256: ee179a5ec15702164da4c530b55ad66546d56c55999138b586be572ec155a752
 
-Package: com.netskao.wcabtestapnsheadimg
-Name: WCABTestApnsHeadImg
-Depends: mobilesubstrate, firmware (>= 15.0)
-Conflicts: com.netskao.wechatnotiavatar
-Description: WeChat Enable Apns Show Message Head Image, Only 8.0.67+
-Author: Netskao
-Maintainer: Nets
-Section: Netskao-Tweaks
-Architecture: iphoneos-arm64
-Version: 1.1-1
-Installed-Size: 72
-Filename: debs/com.netskao.wcabtestapnsheadimg_1.1-1_iphoneos-arm64.deb
-Size: 2196
-MD5sum: 0ccc7e1f844190546ce2b5a6acadc04d
-SHA1: 76abb6ba7b8a507b57118e9c3abdf835c292a0e3
-SHA256: ee16e2fbee41ef74074a21cbccbc005539da29735e7cc3a2fb401e8a269eae0f
-
 Package: com.netskao.wechatnotiavatars
 Name: WeChatNotiAvatar 微信头像
 Version: 1.3-2
