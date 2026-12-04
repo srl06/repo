@@ -17,5 +17,5 @@ for f in debs/*.deb; do
   } >> Packages
 done
 gzip -9 -n -k -f Packages
-printf 'Origin: srl06 repo\nLabel: srl06 个人源\nSuite: stable\nCodename: ios\nVersion: 1.0\nArchitectures: iphoneos-arm64 iphoneos-arm64e\nComponents: main\nDescription: srl06 个人源 - iOS jailbreak APT repository\n' > Release
+printf 'Origin: srl06's Repo\nLabel: srl06\nSuite: stable\nCodename: ios\nVersion: 1.0\nArchitectures: iphoneos-arm64 iphoneos-arm64e\nComponents: main\nDescription: srl06‘s Repo - iOS jailbreak APT repository\n' > Release
 echo "OK: $(grep -c '^Package: ' Packages) 个包已写入 Packages / Packages.gz / Release"
