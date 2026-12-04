@@ -191,7 +191,7 @@ SHA256: 09f9a4c5a071d99a1370b5728e2635f6ba462cebe3bd153a34d8656446424009
 
 Package: com.zhilianzhaopinnoads
 Name: 智联招聘NoAds
-Description: 去掉智联招聘(cn.com.zhaopin.zhilianzhaopin)冷/热启动时的开屏广告，启动直接进入 App，不再等待或停留在开屏广告页。
+Description: 去掉智联招聘的开屏广告
 Maintainer: srl06
 Author: srl06
 Section: Tweaks
@@ -199,12 +199,11 @@ Depends: mobilesubstrate (>= 0.9.5000)
 Tag: purpose::extension
 Architecture: iphoneos-arm64e
 Version: 0.1
-Installed-Size: 176
 Filename: debs/com.zhilianzhaopinnoads_0.1_iphoneos-arm64e.deb
-Size: 14308
-MD5sum: b3a20607ab257aec8d53027a2e568299
-SHA1: 72b924ed7fec88773f69959d4594f2e43e400ba9
-SHA256: a002a78bf72db5252eb581d7cfc903bb92861c1fee2358e1296a05cf08e5aa8c
+Size: 14116
+MD5sum: 0d5fc4480536af8547b7a1d0d6efa59d
+SHA1: 3d69f83970905a4f4f524373ee170121ec1657ee
+SHA256: 817a4ff3f8140db3efe25d7fd3bebdc6885f0e7128ea3a21a6521f7f0b233e9e
 
 Package: com.zooah.swipedeck
 Name: SwipeDeck - 快捷助手
