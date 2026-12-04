@@ -83,23 +83,6 @@ MD5sum: dae93c493c33fd4d5ef64191f3197d2b
 SHA1: 75af6361595085c46e9b8c508ec9f0e9cdfcd1fe
 SHA256: 93a1f90dd9bde4aa339adf443d82f0179a4f36bcd07b4624be438bb807cecaaa
 
-Package: com.rein.justmypassword.jb
-Name: JustMyPassword越狱版
-Description: Wallet加卡时跳过「强制升级设备密码」流程（重启有弹窗，越狱没有弹窗）
-Maintainer: JustMyPassword
-Author: JustMyPassword
-Section: Tweaks
-Depends: mobilesubstrate (>= 0.9.5000)
-Tag: purpose::extension
-Architecture: iphoneos-arm64e
-Version: 1.0
-Installed-Size: 264
-Filename: debs/com.rein.justmypassword.jb_1.0_iphoneos-arm64e.deb
-Size: 37244
-MD5sum: ab5d57000ddeb9b4e8352bad37e589af
-SHA1: 6994ecd0c8b9975ce5c882ad635854e8927f0b20
-SHA256: 02ed05daa0df5ac3e2e233e0d9af54203535bc39b360677965b6195d5577b963
-
 Package: com.srl06.ebnoads
 Name: 光大银行NoAds
 Description: 去掉光大银行的开屏广告
