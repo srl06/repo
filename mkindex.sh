@@ -27,7 +27,7 @@ Codename: ios
 Version: 1.0
 Architectures: iphoneos-arm64 iphoneos-arm64e
 Components: main
-Description: srl06‘s Repo - iOS jailbreak APT repository
+Description: srl06's Repo - iOS jailbreak APT repository
 EOF
 
 echo "OK: $(grep -c '^Package: ' Packages) 个包已写入 Packages / Packages.gz / Release"
