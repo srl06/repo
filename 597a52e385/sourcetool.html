@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>源设置</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--dim:#8b949e;--acc:#2f81f7;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,"PingFang SC",sans-serif;padding:16px 14px 70px}
+h1{font-size:20px;margin:4px 0 2px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 10px;font-weight:600}
+.card h2 span{color:var(--dim);font-weight:400;font-size:12px}
+label{display:block;color:var(--dim);font-size:12px;margin:10px 0 4px;letter-spacing:.3px}
+input,textarea{width:100%;background:#0d1117;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit}
+textarea{min-height:90px;resize:vertical;line-height:1.5;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+button{border:none;border-radius:12px;padding:13px 16px;font-size:16px;font-weight:600;background:var(--acc);color:#fff;width:100%;margin-top:12px}
+button:active{opacity:.75}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);font-weight:500;font-size:15px}
+button:disabled{opacity:.5}
+.hint{color:var(--dim);font-size:12px;margin-top:8px;line-height:1.65}
+.res{font-size:13px;white-space:pre-wrap;word-break:break-all;background:#0d1117;border:1px solid var(--line);border-radius:10px;padding:11px;margin-top:10px;font-family:ui-monospace,Menlo,monospace}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.hide{display:none}
+.tag{display:inline-block;font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:400}
+.k{color:var(--warn);font-weight:600}
+.chk{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:13px;margin-top:12px}
+.chk input{width:auto;flex:0 0 auto}
+a{color:var(--acc)}
+</style>
+
+<h1>源设置 <span class="tag">v1</span></h1>
+<div class="sub">改 Sileo 源里显示的名字（就是 <code>Release</code> 的 <span class="k">Label</span>），保存时自动同时改好 <code>mkindex.sh</code>、<code>Release</code>、<code>index.html</code>，不会出现「下次重建索引又被改回去」的问题。<br>纯前端，token 只在这个页面里用。</div>
+
+<div class="card">
+  <h2>1 · GitHub token</h2>
+  <label>personal access token（classic，勾 repo 权限）</label>
+  <input id="token" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ghp_...">
+  <div class="chk"><input id="remember" type="checkbox"><span>记住在本机浏览器（localStorage，换设备需重填）</span></div>
+  <button id="load">读取当前源设置</button>
+  <div id="loadRes"></div>
+  <div class="hint">token 只在浏览器里直接请求 api.github.com，不经过任何服务器。用完可去 GitHub 撤销。</div>
+</div>
+
+<div class="card hide" id="formCard">
+  <h2>2 · 源信息 <span id="repoTag"></span></h2>
+  <label><span class="k">Label</span> —— Sileo 里看到的源名称（最常改的就是它）</label>
+  <input id="f_Label" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <label>Origin —— 源的英文标识，建议保持短标识不动</label>
+  <input id="f_Origin" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <label>Description —— 源详情里的一句话</label>
+  <textarea id="f_Description" rows="3"></textarea>
+  <label>Suite / Codename</label>
+  <div style="display:flex;gap:8px">
+    <input id="f_Suite" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <input id="f_Codename" autocapitalize="off" autocorrect="off" spellcheck="false">
+  </div>
+  <label>Version / Architectures / Components</label>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <input id="f_Version" style="flex:1;min-width:80px" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <input id="f_Architectures" style="flex:2;min-width:150px" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <input id="f_Components" style="flex:1;min-width:80px" autocapitalize="off" autocorrect="off" spellcheck="false">
+  </div>
+  <div class="chk"><input id="syncIndex" type="checkbox" checked><span>同时改 <code>index.html</code> 首页标题</span></div>
+  <button class="ghost" id="preview">预览改动（不提交）</button>
+  <button id="save">保存到仓库</button>
+  <div id="saveRes"></div>
+</div>
+
+<div class="card hide" id="outCard">
+  <h2>3 · 改动预览</h2>
+  <div id="diff"></div>
+</div>
+
+<div class="card">
+  <h2>改完怎么生效</h2>
+  <div class="hint">1. 保存后 GitHub Actions 会自动重建一次索引（因为 <code>mkindex.sh</code> 变了），约 1 分钟。<br>
+  2. Sileo 会缓存源名称：要看到新名字，把源删掉再重新添加，或杀掉 Sileo 重开。只下拉刷新通常还是旧名。<br>
+  3. 别人添加你的源时看到的就是新的 <span class="k">Label</span>。</div>
+</div>
+
+<p class="hint"><a href="debtool.html">→ deb 编辑台</a> · <a href="index.html">→ 源首页</a></p>
+
+<script>
+//<CORE>
+/* ---------- GitHub Contents API ---------- */
+const REPO = 'srl06/repo';
+const ORDER = ['Origin', 'Label', 'Suite', 'Codename', 'Version', 'Architectures', 'Components', 'Description'];
+
+function b64ToText(b64) {
+  const bin = atob(String(b64).replace(/\s+/g, ''));
+  const u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(u);
+}
+function textToB64(str) {
+  const u = new TextEncoder().encode(str);
+  let s = ''; const CH = 0x8000;
+  for (let i = 0; i < u.length; i += CH) s += String.fromCharCode.apply(null, u.subarray(i, i + CH));
+  return btoa(s);
+}
+
+/* Release 这种标准 "K: V" 文本的解析 / 序列化（字段顺序固定，多余字段也保留） */
+function parseKV(text) {
+  const out = {};
+  for (const line of String(text).split('\n')) {
+    const i = line.indexOf(': ');
+    if (i > 0) out[line.slice(0, i).trim()] = line.slice(i + 2).trim();
+  }
+  return out;
+}
+function serializeKV(fields) {
+  const keys = ORDER.filter((k) => k in fields).concat(Object.keys(fields).filter((k) => !ORDER.includes(k)));
+  return keys.map((k) => k + ': ' + fields[k]).join('\n') + '\n';
+}
+
+/* mkindex.sh 里生成 Release 的 printf：内容是用 \n 连接的转义串 */
+const RE_PRINTF = /printf\s+'([^']*)'\s*>\s*Release/;
+function parseMkindexRelease(sh) {
+  const m = String(sh).match(RE_PRINTF);
+  if (!m) return null;
+  const fields = {};
+  for (const part of m[1].split('\\n')) {
+    const i = part.indexOf(': ');
+    if (i > 0) fields[part.slice(0, i).trim()] = part.slice(i + 2).trim();
+  }
+  return fields;
+}
+function patchMkindex(sh, fields) {
+  const m = String(sh).match(RE_PRINTF);
+  if (!m) return null;
+  const keys = ORDER.filter((k) => k in fields).concat(Object.keys(fields).filter((k) => !ORDER.includes(k)));
+  const body = keys.map((k) => k + ': ' + fields[k]).join('\\n') + '\\n';
+  const repl = "printf '" + body + "' > Release";
+  return sh.slice(0, m.index) + repl + sh.slice(m.index + m[0].length);
+}
+
+function patchIndexHtml(html, oldLabel, newLabel) {
+  if (!oldLabel || !newLabel || oldLabel === newLabel) return html;
+  return String(html).split(oldLabel).join(newLabel);
+}
+
+/* 计算三个文件的新内容；resolve 出要写入的清单 */
+function planChanges(files, fields, opt) {
+  const out = [];
+  const oldRelease = parseKV(files.Release);
+  const newRelease = Object.assign({}, oldRelease, fields);
+  const relText = serializeKV(newRelease);
+  if (relText !== files.Release) out.push({ path: 'Release', text: relText });
+
+  const mkText = patchMkindex(files['mkindex.sh'], Object.assign({}, parseMkindexRelease(files['mkindex.sh']) || oldRelease, fields));
+  if (mkText == null) throw new Error('mkindex.sh 里没找到 `printf \'…\' > Release`，这个仓库结构和预期不一样，请手动改');
+  if (mkText !== files['mkindex.sh']) out.push({ path: 'mkindex.sh', text: mkText });
+
+  if (opt && opt.syncIndex) {
+    const idxText = patchIndexHtml(files['index.html'], oldRelease.Label, newRelease.Label);
+    if (idxText !== files['index.html']) out.push({ path: 'index.html', text: idxText });
+  }
+  return out;
+}
+//</CORE>
+
+/* ================= 页面逻辑 ================= */
+const $ = (id) => document.getElementById(id);
+const FIELDS = ['Label', 'Origin', 'Description', 'Suite', 'Codename', 'Version', 'Architectures', 'Components'];
+let st = { token: '', branch: 'main', files: {}, sha: {}, loaded: false };
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+async function ghGet(path, token) {
+  const r = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + encodeURI(path) + '?ref=' + st.branch, {
+    headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' },
+    cache: 'no-store',
+  });
+  if (!r.ok) {
+    let msg = ''; try { msg = (await r.json()).message || ''; } catch (e) {}
+    const err = new Error('HTTP ' + r.status + (msg ? ' ' + msg : '')); err.status = r.status; throw err;
+  }
+  return r.json();
+}
+async function ghPut(path, text, sha, token, message) {
+  const body = { message, content: textToB64(text), branch: st.branch };
+  if (sha) body.sha = sha;
+  const r = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + encodeURI(path), {
+    method: 'PUT',
+    headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + (j.message || ''));
+  return j;
+}
+
+function readForm() {
+  const f = {};
+  for (const k of FIELDS) f[k] = $('f_' + k).value.trim();
+  return f;
+}
+function fillForm(fields) {
+  for (const k of FIELDS) $('f_' + k).value = fields[k] == null ? '' : fields[k];
+}
+function diffHtml(changes) {
+  if (!changes.length) return '<div class="res ok">没有需要改动的内容，三个文件已经一致。</div>';
+  return changes.map((c) =>
+    `<div class="res"><span class="warn">${esc(c.path)}</span>\n` +
+    c.text.split('\n').slice(0, 14).map((l) => (l ? '  ' + esc(l) : '')).join('\n') +
+    (c.text.split('\n').length > 14 ? '\n  …' : '') + '</div>').join('');
+}
+
+$('token').value = (() => { try { return localStorage.getItem('gh_token') || ''; } catch (e) { return ''; } })();
+if ($('token').value) $('remember').checked = true;
+
+$('load').addEventListener('click', async () => {
+  const btn = $('load');
+  const token = $('token').value.trim();
+  if (!/^(ghp_|github_pat_)/.test(token)) { $('loadRes').innerHTML = '<div class="res warn">token 不对（应以 ghp_ 或 github_pat_ 开头）</div>'; return; }
+  if ($('remember').checked) { try { localStorage.setItem('gh_token', token); } catch (e) {} }
+  else { try { localStorage.removeItem('gh_token'); } catch (e) {} }
+  st.token = token;
+  btn.disabled = true; btn.textContent = '读取中…'; $('loadRes').innerHTML = '';
+  try {
+    // 默认分支
+    const rr = await fetch('https://api.github.com/repos/' + REPO, { headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' } });
+    if (rr.ok) { const rj = await rr.json(); st.branch = rj.default_branch || 'main'; }
+    const paths = ['Release', 'mkindex.sh', 'index.html'];
+    const got = await Promise.all(paths.map((p) => ghGet(p, token)));
+    st.files = {}; st.sha = {};
+    paths.forEach((p, i) => { st.files[p] = b64ToText(got[i].content); st.sha[p] = got[i].sha; });
+    const rel = parseKV(st.files.Release);
+    fillForm(rel);
+    st.loaded = true;
+    $('repoTag').textContent = REPO + ' @' + st.branch;
+    $('formCard').classList.remove('hide');
+    $('loadRes').innerHTML = '<div class="res ok">✅ 已读取。当前名字：' + esc(rel.Label || '(空)') + '</div>';
+  } catch (err) {
+    $('loadRes').innerHTML = '<div class="res bad">读取失败：' + esc(err.message) +
+      (err.status === 401 ? '\ntoken 无效或已过期' : err.status === 404 ? '\n仓库或文件不存在，或 token 没有这个仓库的权限' : '') + '</div>';
+  } finally { btn.disabled = false; btn.textContent = '读取当前源设置'; }
+});
+
+$('preview').addEventListener('click', () => {
+  if (!st.loaded) return;
+  try {
+    const changes = planChanges(st.files, readForm(), { syncIndex: $('syncIndex').checked });
+    $('outCard').classList.remove('hide');
+    $('diff').innerHTML = diffHtml(changes);
+    $('saveRes').innerHTML = changes.length ? '' : '<div class="res warn">没有改动</div>';
+  } catch (err) {
+    $('saveRes').innerHTML = '<div class="res bad">' + esc(err.message) + '</div>';
+  }
+});
+
+$('save').addEventListener('click', async () => {
+  if (!st.loaded) { $('saveRes').innerHTML = '<div class="res warn">先点上面的「读取当前源设置」</div>'; return; }
+  const btn = $('save');
+  let changes;
+  try { changes = planChanges(st.files, readForm(), { syncIndex: $('syncIndex').checked }); }
+  catch (err) { $('saveRes').innerHTML = '<div class="res bad">' + esc(err.message) + '</div>'; return; }
+  if (!changes.length) { $('saveRes').innerHTML = '<div class="res warn">没有改动，不用保存</div>'; return; }
+  $('outCard').classList.remove('hide'); $('diff').innerHTML = diffHtml(changes);
+  btn.disabled = true; btn.textContent = '保存中…'; $('saveRes').innerHTML = '';
+  const label = readForm().Label || '';
+  const message = 'chore(source): 源名称改为「' + label + '」';
+  const done = [];
+  try {
+    for (const c of changes) {
+      const j = await ghPut(c.path, c.text, st.sha[c.path], st.token, message);
+      if (j && j.content && j.content.sha) st.sha[c.path] = j.content.sha;
+      st.files[c.path] = c.text;
+      done.push(c.path);
+    }
+    $('saveRes').innerHTML = '<div class="res ok">✅ 已保存：' + done.join('、') +
+      '\nActions 会自动重建索引，约 1 分钟后生效。\nSileo 里把源删掉重新添加（或杀掉 Sileo 重开）才能看到新名字。</div>';
+    // 重新读一次，拿到最新 sha，避免连续保存冲突
+    const got = await Promise.all(['Release', 'mkindex.sh', 'index.html'].map((p) => ghGet(p, st.token)));
+    ['Release', 'mkindex.sh', 'index.html'].forEach((p, i) => { st.sha[p] = got[i].sha; st.files[p] = b64ToText(got[i].content); });
+    fillForm(parseKV(st.files.Release));
+  } catch (err) {
+    $('saveRes').innerHTML = '<div class="res bad">保存失败：' + esc(err.message) +
+      (done.length ? '\n已写入：' + done.join('、') + '\n可再点一次「保存」补齐（sha 已刷新）' : '') + '</div>';
+  } finally { btn.disabled = false; btn.textContent = '保存到仓库'; }
+});
+</script>
+</html>
