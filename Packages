@@ -134,6 +134,23 @@ MD5sum: 9f15b55c305de3cf309b3a19f2bb7cc6
 SHA1: 6d63b4a8563ef067a9952b83990e1f92b2fbff2e
 SHA256: d90b642f22690310519f596c7b9e039a4659a895c011209dfc187733fe0956b0
 
+Package: com.srl06.justmypassword.jb
+Name: JustMyPassword越狱版
+Description: Wallet加卡时跳过强制升级6位密码，已适配ios17.0
+Maintainer: JustMyPassword
+Author: JustMyPassword
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Tag: purpose::extension
+Architecture: iphoneos-arm64e
+Version: 1.0
+Installed-Size: 264
+Filename: debs/com.srl06.justmypassword.jb_1.0_iphoneos-arm64e.deb
+Size: 63932
+MD5sum: cacbc6eaca55f02bca0f37f423ecb5f9
+SHA1: e7272a369d42c01e740bc828b5d4ca23fe6859da
+SHA256: 553b015feeb521d1e3ab7ae064c8589efcefebe9f3a80f75a6624437830fa170
+
 Package: com.wkk.gaodehook
 Name: 高德地图NoAds
 Description: 去开屏和部分豆腐块广告，测试版本：16.8.6，接大量冷门热门app定制去广告/去更新提示/精简app等业务。联系qq：1772773799（如果源内某些去广告插件下载deb安装不生效，请选择用TrollFools注入）
