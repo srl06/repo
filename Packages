@@ -83,24 +83,6 @@ MD5sum: dae93c493c33fd4d5ef64191f3197d2b
 SHA1: 75af6361595085c46e9b8c508ec9f0e9cdfcd1fe
 SHA256: 93a1f90dd9bde4aa339adf443d82f0179a4f36bcd07b4624be438bb807cecaaa
 
-Package: com.netskao.wechatnotiavatars
-Name: WeChatNotiAvatar 微信头像
-Version: 1.3-6
-Architecture: iphoneos-arm64
-Depends: firmware (>= 15.0), mobilesubstrate
-Maintainer: Nets
-Author: Netskao
-Section: Netskao-Tweaks
-Description: 让微信消息通知显示好友头像（rootless / Dopamine 版）
- 已适配 iOS 17：解除上游硬编码的「iOS >= 17 直接跳过注入」限制，
- 其余逻辑保持上游原样。适用于 Dopamine、palera1n rootless 等 rootless 越狱。
-Installed-Size: 1232
-Filename: debs/com.netskao.wechatnotiavatars_1.3-6_iphoneos-arm64.deb
-Size: 243904
-MD5sum: b8b049bc5268f81030b42fb5a8f09c10
-SHA1: 15d01080d15cc66cf6b6ed0b183520d18ea2ba99
-SHA256: a709682c6a0919fc67fcb8677a9f2df129644fb69773ab0026103227426f5d71
-
 Package: com.rein.justmypassword.jb
 Name: JustMyPassword越狱版
 Description: Wallet加卡时跳过「强制升级设备密码」流程（重启有弹窗，越狱没有弹窗）
