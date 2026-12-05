@@ -151,6 +151,23 @@ MD5sum: cacbc6eaca55f02bca0f37f423ecb5f9
 SHA1: e7272a369d42c01e740bc828b5d4ca23fe6859da
 SHA256: 553b015feeb521d1e3ab7ae064c8589efcefebe9f3a80f75a6624437830fa170
 
+Package: com.srl06.lolmace
+Name: 英雄联盟手游ACE屏蔽
+Description: 屏蔽英雄联盟手游(com.tencent.lolm)里 ACE/TenSafe(TSS) 的安全检测：拦掉安全弹窗、拦掉 ACE 发起的 exit/kill，并从 ACE 的视角隐藏 Flex 等越狱痕迹（仅对 ACE 生效，不影响游戏自身读写）。不改游戏任何代码与校验逻辑。已适配ios17.0，谨慎使用，被封号与作者无关。
+Maintainer: srl06
+Author: srl06
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Tag: purpose::extension
+Architecture: iphoneos-arm64e
+Version: 1.0
+Installed-Size: 208
+Filename: debs/com.srl06.lolmace_1.0_iphoneos-arm64e.deb
+Size: 21290
+MD5sum: 96b59b05fd7347947d6377d2b605b584
+SHA1: 5304610c36214b6b258e7461932f038edd20244c
+SHA256: 96fa440c5cb0d54fdb64f0c48cf1f4e5e99084c0e63956c321d73d599d1b5a1c
+
 Package: com.srl06.zhilianzhaopinnoads
 Name: 智联招聘NoAds
 Description: 去掉智联招聘的开屏广告，已适配ios17.0
