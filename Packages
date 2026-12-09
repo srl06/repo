@@ -184,6 +184,23 @@ MD5sum: 5f42a0760a32b69be0fd5c695fff15dc
 SHA1: cc0c4d4bfacd3f93d4799341c18bd927cdd584ba
 SHA256: 1ecfbe058011ddc3d6c8bc7ed100e0bbbc7366c9101984a12b91db095ec6048e
 
+Package: com.srl06.telegramnoupdate
+Name: TelegramNoUpdate
+Description: 屏蔽Telegram强制更新，已适配ios17.0和app13.5版本
+Maintainer: srl06
+Author: srl06
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Tag: purpose::extension
+Architecture: iphoneos-arm64e
+Version: 1.0
+Installed-Size: 172
+Filename: debs/com.srl06.telegramnoupdate_1.0_iphoneos-arm64e.deb
+Size: 13056
+MD5sum: f6ae1c15c81b4d796250970a45139c92
+SHA1: 03a87bce4567ebf23bebdb9b8eed350d0b86e2a6
+SHA256: 03fec4aa6e805e15b491b71046176140e2c5ab348bb0dfcbf0ed85968424b9dc
+
 Package: com.srl06.xcfnoads
 Name: 下厨房NoAds
 Description: 下厨房去广告：屏蔽开屏广告+ 详情页广告
