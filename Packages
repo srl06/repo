@@ -184,6 +184,23 @@ MD5sum: 5f42a0760a32b69be0fd5c695fff15dc
 SHA1: cc0c4d4bfacd3f93d4799341c18bd927cdd584ba
 SHA256: 1ecfbe058011ddc3d6c8bc7ed100e0bbbc7366c9101984a12b91db095ec6048e
 
+Package: com.srl06.sycnoads
+Name: 顺易充NoAds
+Description: 去掉顺易充的开屏广告
+Maintainer: srl06
+Author: srl06
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Tag: purpose::extension
+Architecture: iphoneos-arm64e
+Version: 1.0
+Installed-Size: 240
+Filename: debs/com.srl06.sycnoads_1.0_iphoneos-arm64e.deb
+Size: 29444
+MD5sum: 5c7d9075ac842f05dde029cc5ebdea2f
+SHA1: 5e915a1b9ca7053f8b993caa087e2f906a55d9a7
+SHA256: c5f80e88e6f608515cfbfa996e367c3947223d03cbf85b6cb80bf989e5501bf2
+
 Package: com.srl06.telegramnoupdate
 Name: TelegramNoUpdate
 Description: 屏蔽Telegram强制更新，已适配ios17.0和app13.5版本
