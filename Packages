@@ -234,6 +234,23 @@ MD5sum: 85d44f1167035e2a2141a9ac9b0cdc8d
 SHA1: 04d9339f292b2ce490d8e56fa858102539771109
 SHA256: 9c3a17522e89a0236a85a0c2b29c0e44020248c8a458f867ef35ecb3f7183a54
 
+Package: com.srl06.xmscnoads
+Name: 小米商城NoAds
+Description: 去掉小米商城启动时的开屏广告
+Maintainer: srl06
+Author: srl06
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Tag: purpose::extension
+Architecture: iphoneos-arm64e
+Version: 0.3
+Installed-Size: 172
+Filename: debs/com.srl06.xmscnoads_0.3_iphoneos-arm64e.deb
+Size: 14174
+MD5sum: fa683babef7b1b2d914472b91d350dbc
+SHA1: e7608fa5fcbed3caa602114562220edc995120ce
+SHA256: 8f105889e4fa1908ac35e4b8e842371de76227c171e25d8c33b66ad8ac998010
+
 Package: com.srl06.zhilianzhaopinnoads
 Name: 智联招聘NoAds
 Description: 去掉智联招聘的开屏广告，已适配ios17.0
