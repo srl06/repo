@@ -31,7 +31,9 @@ button:disabled{opacity:.5}
 .tag{display:inline-block;font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:400}
 .k{color:var(--warn);font-weight:600}
 .chk{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:13px;margin-top:12px}
-.chk input{width:auto;flex:0 0 auto}
+.chk input{width:22px;height:22px;flex:0 0 auto;padding:0;border-radius:6px;position:relative}
+.chk input:checked{background:var(--acc);border-color:var(--acc)}
+.chk input:checked::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 a{color:var(--acc)}
 .iconrow{display:flex;align-items:center;gap:14px;margin-bottom:4px}
 .iconprev{width:72px;height:72px;border-radius:16px;background:#0d1117;border:1px solid var(--line);object-fit:cover;flex:0 0 auto}
@@ -47,7 +49,7 @@ a{color:var(--acc)}
   <h2>1 · GitHub token</h2>
   <label>personal access token（classic，勾 repo 权限）</label>
   <input id="token" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ghp_...">
-  <div class="chk"><input id="remember" type="checkbox"><span>记住在本机浏览器（localStorage，换设备需重填）</span></div>
+  <label class="chk"><input id="remember" type="checkbox"><span>记住在本机浏览器（localStorage，换设备需重填）</span></label>
   <button id="load">读取当前源设置</button>
   <div id="loadRes"></div>
   <div class="hint">token 只在浏览器里直接请求 api.github.com，不经过任何服务器。用完可去 GitHub 撤销。</div>
