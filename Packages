@@ -83,6 +83,25 @@ MD5sum: dae93c493c33fd4d5ef64191f3197d2b
 SHA1: 75af6361595085c46e9b8c508ec9f0e9cdfcd1fe
 SHA256: 93a1f90dd9bde4aa339adf443d82f0179a4f36bcd07b4624be438bb807cecaaa
 
+Package: com.srl06.dyfrequent
+Name: 抖音频繁访问
+Description: 去掉抖音里频繁访问。
+Maintainer: srl06
+Author: srl06
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Replaces: com.rein.dyfrequent
+Breaks: com.rein.dyfrequent (<< 0.6)
+Tag: purpose::extension
+Architecture: iphoneos-arm64e
+Version: 1.0
+Installed-Size: 204
+Filename: debs/com.srl06.dyfrequent_1.0_iphoneos-arm64e.deb
+Size: 21272
+MD5sum: ebd098db701b59d1e51597b5787e61a2
+SHA1: 7cfaab013a723d208c74a969c3310e2a2f97e07f
+SHA256: 5403687775f0cc88274bcf62b07e7d575175da05b4b4066ec5cb6ab8b3770c25
+
 Package: com.srl06.ebnoads
 Name: 光大银行NoAds
 Description: 去掉光大银行的开屏广告
