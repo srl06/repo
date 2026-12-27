@@ -102,6 +102,25 @@ MD5sum: ebd098db701b59d1e51597b5787e61a2
 SHA1: 7cfaab013a723d208c74a969c3310e2a2f97e07f
 SHA256: 5403687775f0cc88274bcf62b07e7d575175da05b4b4066ec5cb6ab8b3770c25
 
+Package: com.srl06.dyjailbreak
+Name: 抖音屏蔽越狱检测
+Description: 屏蔽抖音的越狱/环境检测。
+Maintainer: srl06
+Author: srl06
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Replaces: com.rein.dyjailbreak
+Breaks: com.rein.dyjailbreak (<< 0.3)
+Tag: purpose::extension
+Architecture: iphoneos-arm64e
+Version: 1.0
+Installed-Size: 204
+Filename: debs/com.srl06.dyjailbreak_1.0_iphoneos-arm64e.deb
+Size: 18762
+MD5sum: ba501e53a0630edff5e88d7a9e3af534
+SHA1: a8ec29435b4f2104add58f7b1030e0be3d759c23
+SHA256: 69b88fbb1c21aecef22be3f962b451cf67e72126858e49f07fdbf181c66ccb4a
+
 Package: com.srl06.ebnoads
 Name: 光大银行NoAds
 Description: 去掉光大银行的开屏广告
