@@ -223,6 +223,23 @@ MD5sum: 544add48e148596c6c845fba99a5a2fe
 SHA1: 305aa124b64b9c114ecbc24ecc2e93c3b2d08ca5
 SHA256: 944197b4602218bf4047ed2c89ada7c33eaabe67f2d0787fec5703aad121233b
 
+Package: com.srl06.jtcnoads
+Name: 捷停车NoAds
+Description: 屏蔽捷停车的开屏广告。
+Maintainer: srl06
+Author: srl06
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Tag: purpose::extension
+Architecture: iphoneos-arm64e
+Version: 1.0
+Installed-Size: 208
+Filename: debs/com.srl06.jtcnoads_1.0_iphoneos-arm64e.deb
+Size: 23760
+MD5sum: ef1f2f98da0f03d86f78976c8a52fad0
+SHA1: 8147874929c40152d11344011b6dc0cf29e0574a
+SHA256: 661c2228050deeb75dab483359372ed50cd0d61f810c0300e63f219fb3b932a7
+
 Package: com.srl06.justmypassword.jb
 Name: JustMyPassword越狱版
 Description: Wallet加卡时跳过强制升级6位密码，已适配ios17.0
