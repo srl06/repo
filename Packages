@@ -121,6 +121,23 @@ MD5sum: ba501e53a0630edff5e88d7a9e3af534
 SHA1: a8ec29435b4f2104add58f7b1030e0be3d759c23
 SHA256: 69b88fbb1c21aecef22be3f962b451cf67e72126858e49f07fdbf181c66ccb4a
 
+Package: com.srl06.eastmoneynoads
+Name: 东方财富NoAds
+Description: 屏蔽东方财富(com.eastmoney.iphone)的开屏广告和升级提醒。1.0 无感版：开屏广告由决策门 +[EMStartUpAdManager needShowLaunchAdWithLaunchOptions:] 直接答 NO（广告压根不出生），升级提醒由 +[EMVersionUpdateRemindView showVersionUpdateRemindView] 吞掉（提醒压根不创建）；出生点 -[UIView willMoveToWindow:] 主门兜底 —— view 即将上屏就先藏掉，同时走 App 自己的退出流程（跳过按钮 passBtnClicked / 关闭 closeRemindView），启动流程靠 App 自己的回调继续，不会挂住；didMoveToWindow/viewDidAppear 双保险，轮询兜底扫窗口抓 hook 漏网。VersionUpdateOperation 的检查逻辑不动（版本数据照旧缓存）。hook 走 MSHookMessageEx（dlsym 取得，探测不到退回 runtime 覆盖），每道门记 [gate] 日志；行为走 App 沙盒 Documents/EastMoneyNoAds.cfg 远程可调（mode/ad/update/tap/pollms/classkw 等）。
+Maintainer: srl06
+Author: srl06
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Tag: purpose::extension
+Architecture: iphoneos-arm64e
+Version: 1.0
+Installed-Size: 208
+Filename: debs/com.srl06.eastmoneynoads_1.0_iphoneos-arm64e.deb
+Size: 24196
+MD5sum: 49038f2a56363fabdf73d8221c251254
+SHA1: 29ca8639b3a57d365835f8809a6bc985dd00b78a
+SHA256: bbf512bec92fcd136ee5dc1b0cfe76f6e4009356778b74e41d7251d0c3bb7e0f
+
 Package: com.srl06.ebnoads
 Name: 光大银行NoAds
 Description: 去掉光大银行的开屏广告
