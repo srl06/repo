@@ -100,6 +100,23 @@ MD5sum: d147c6784a7f9e4a0dcc8814651d5f82
 SHA1: 8f7fe984c429ca18e7df63418b62a6c549ba09d4
 SHA256: d7b05e24c7d88a244c43c14f512730ddce27a6f04a07d77256f42d0f82b5623d
 
+Package: com.srl06.alipayfacefix
+Name: 支付宝人脸修复
+Description: 屏蔽支付宝的越狱检测。
+Maintainer: srl06
+Author: srl06
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Tag: purpose::extension
+Architecture: iphoneos-arm64e
+Version: 1.1
+Installed-Size: 204
+Filename: debs/com.srl06.alipayfacefix_1.1_iphoneos-arm64e.deb
+Size: 15636
+MD5sum: 0d787e2277fc270fcbf9dde041dbd0ed
+SHA1: 23b55a77f168a583654b525849477191e89b8a49
+SHA256: 715f0aab7341df930fd37e2251f77ed9079738dd21c5152c97808414c5074989
+
 Package: com.srl06.dyfrequent
 Name: 抖音频繁访问
 Description: 去掉抖音里频繁访问。
