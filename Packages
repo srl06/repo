@@ -155,6 +155,23 @@ MD5sum: b71f8d572ee5b5ce13190e3994edbf6e
 SHA1: 5d3f21d4d062876d64501b206e5b2478fb958f3f
 SHA256: c811bd3e0cb4542e493a8069de43844c7f4f4cb35c9192bf9d4840e2a6f426d8
 
+Package: com.srl06.eastmoneynoads
+Name: 东方财富NoAds
+Description: 屏蔽东方财富的开屏广告和升级提醒。
+Maintainer: srl06
+Author: srl06
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Tag: purpose::extension
+Architecture: iphoneos-arm64e
+Version: 1.2
+Installed-Size: 208
+Filename: debs/com.srl06.eastmoneynoads_1.2_iphoneos-arm64e.deb
+Size: 23864
+MD5sum: 0f10c735fb17204c6ca60d006426a22d
+SHA1: 90950fbf311a9c609fa34518375c7481b1654924
+SHA256: e9accf6bf10c60310f474676b42b2a9e08e715d965e6b1b966c17e1480a253fe
+
 Package: com.srl06.ebnoads
 Name: 光大银行NoAds
 Description: 去掉光大银行的开屏广告
@@ -407,6 +424,23 @@ Size: 23112
 MD5sum: f887fb4d672163f30610a7b448273335
 SHA1: 11f0823aec7442a04131f071f59632e245eafb5d
 SHA256: 7949dd36f8b0191f294927e9ca5bcce30aed3525c0fb1dd684af5ca27597d7b2
+
+Package: com.srl06.zhilianzhaopinnoads
+Name: 智联招聘NoAds
+Description: 屏蔽智联招聘的开屏广告。
+Maintainer: srl06
+Author: srl06
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Tag: purpose::extension
+Architecture: iphoneos-arm64e
+Version: 1.2
+Installed-Size: 208
+Filename: debs/com.srl06.zhilianzhaopinnoads_1.2_iphoneos-arm64e.deb
+Size: 22464
+MD5sum: 8c0848505b6c3d251b35216e310611b8
+SHA1: d216a506e2765e8262e7dbe61ada34899f65797b
+SHA256: 9f58cc3fdbd520743513da2f61afbfdf7c9160796f23ba79092cfba4cab88826
 
 Package: com.wkk.gaodehook
 Name: 高德地图NoAds
