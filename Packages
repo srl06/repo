@@ -15,6 +15,7 @@ Size: 134206
 MD5sum: e8f47eab30bc061168825171dd78f18c
 SHA1: 40252a5ac155f7c1d320cdfb779747992810bfe3
 SHA256: baa2737e2144a9d1294c1a6be7935893395b65a63dbee80b2988aadd7d9b0d30
+
 Package: com.nan.bindfs
 Section: Terminal_Support
 Maintainer: 无尽伤痛都锁进黑夜 & zhaonan
@@ -32,6 +33,7 @@ Size: 8908
 MD5sum: 596deee91c70a5ba595f97c48fa4af5e
 SHA1: e9b6fab41a83efdf1e69bc7626b60a07e15c4ea1
 SHA256: cb5a39a7b09c67b12f524c4f79efad7d9719b549d22968eb451093ddc778fb7a
+
 Package: com.nan.bindfs
 Name: mount_bindfs (Dopamine)
 Version: 0.5.1
@@ -49,6 +51,7 @@ Size: 12392
 MD5sum: 70779add060efe545244a4a8702088a2
 SHA1: 93e22aa8cfeca5a834c54cad44d9c1f484b584d7
 SHA256: e96b67748f1e6b9c2728e3bf73ac82ad619bdf0b6d8985618ad9b75255ab3357
+
 Package: com.nan.givemedeb
 Name: Give me deb
 Version: 0.1.4
@@ -64,6 +67,7 @@ Size: 2036
 MD5sum: 6174f64784a2aef2dbbc4a1814a3d5f3
 SHA1: 3a6854fac33241170b81b1f0e8d9543305addfa6
 SHA256: ee179a5ec15702164da4c530b55ad66546d56c55999138b586be572ec155a752
+
 Package: com.netskao.wechatnotiavatars
 Name: WeChatNotiAvatar 微信头像
 Version: 1.3-2
@@ -78,6 +82,7 @@ Size: 243660
 MD5sum: dae93c493c33fd4d5ef64191f3197d2b
 SHA1: 75af6361595085c46e9b8c508ec9f0e9cdfcd1fe
 SHA256: 93a1f90dd9bde4aa339adf443d82f0179a4f36bcd07b4624be438bb807cecaaa
+
 Package: com.srl06.dyfrequent
 Name: 抖音频繁访问
 Description: 去掉抖音里频繁访问。
@@ -96,6 +101,7 @@ Size: 21272
 MD5sum: ebd098db701b59d1e51597b5787e61a2
 SHA1: 7cfaab013a723d208c74a969c3310e2a2f97e07f
 SHA256: 5403687775f0cc88274bcf62b07e7d575175da05b4b4066ec5cb6ab8b3770c25
+
 Package: com.srl06.dyjailbreak
 Name: 抖音屏蔽越狱检测
 Description: 屏蔽抖音的越狱/环境检测。
@@ -114,6 +120,7 @@ Size: 18762
 MD5sum: ba501e53a0630edff5e88d7a9e3af534
 SHA1: a8ec29435b4f2104add58f7b1030e0be3d759c23
 SHA256: 69b88fbb1c21aecef22be3f962b451cf67e72126858e49f07fdbf181c66ccb4a
+
 Package: com.srl06.ebnoads
 Name: 光大银行NoAds
 Description: 去掉光大银行的开屏广告
@@ -130,6 +137,7 @@ Size: 42422
 MD5sum: b8c7ceefa63aa0df7d980ca0e7645ab3
 SHA1: 066722f2e69208f2edaa5ce4ed68c89d52cb2a16
 SHA256: fa75255edd17143f5f06ab66d8042f779299f0cf523f4c8658f3eb6a58fdd796
+
 Package: com.srl06.jobnoads
 Name: 前程无忧NoAds
 Description: 去掉前程无忧(51job)启动时的开屏广告，启动不再等待广告，直接进入 App。
@@ -146,6 +154,7 @@ Size: 11456
 MD5sum: 9f15b55c305de3cf309b3a19f2bb7cc6
 SHA1: 6d63b4a8563ef067a9952b83990e1f92b2fbff2e
 SHA256: d90b642f22690310519f596c7b9e039a4659a895c011209dfc187733fe0956b0
+
 Package: com.srl06.jtcnoads
 Name: 捷停车NoAds
 Description: 去掉捷停车的开屏广告
@@ -162,6 +171,7 @@ Size: 12976
 MD5sum: 544add48e148596c6c845fba99a5a2fe
 SHA1: 305aa124b64b9c114ecbc24ecc2e93c3b2d08ca5
 SHA256: 944197b4602218bf4047ed2c89ada7c33eaabe67f2d0787fec5703aad121233b
+
 Package: com.srl06.justmypassword.jb
 Name: JustMyPassword越狱版
 Description: Wallet加卡时跳过强制升级6位密码，已适配ios17.0
@@ -178,6 +188,7 @@ Size: 63932
 MD5sum: cacbc6eaca55f02bca0f37f423ecb5f9
 SHA1: e7272a369d42c01e740bc828b5d4ca23fe6859da
 SHA256: 553b015feeb521d1e3ab7ae064c8589efcefebe9f3a80f75a6624437830fa170
+
 Package: com.srl06.lolmace
 Name: 英雄联盟手游ACE屏蔽
 Description: 屏蔽英雄联盟手游(com.tencent.lolm)里 ACE/TenSafe(TSS) 的安全检测：拦掉安全弹窗、拦掉 ACE 发起的 exit/kill，并从 ACE 的视角隐藏 Flex 等越狱痕迹（仅对 ACE 生效，不影响游戏自身读写）。不改游戏任何代码与校验逻辑。已适配ios17.0，谨慎使用，被封号与作者无关。
@@ -194,6 +205,7 @@ Size: 21290
 MD5sum: 96b59b05fd7347947d6377d2b605b584
 SHA1: 5304610c36214b6b258e7461932f038edd20244c
 SHA256: 96fa440c5cb0d54fdb64f0c48cf1f4e5e99084c0e63956c321d73d599d1b5a1c
+
 Package: com.srl06.noautonotice
 Name: 屏蔽自动化运行通知
 Description: 屏蔽快捷指令自动化运行时的通知，运行时不再弹正在运行你的自动化操作，已适配ios17.0
@@ -209,6 +221,7 @@ Size: 5280
 MD5sum: 5f42a0760a32b69be0fd5c695fff15dc
 SHA1: cc0c4d4bfacd3f93d4799341c18bd927cdd584ba
 SHA256: 1ecfbe058011ddc3d6c8bc7ed100e0bbbc7366c9101984a12b91db095ec6048e
+
 Package: com.srl06.sycnoads
 Name: 顺易充NoAds
 Description: 去掉顺易充的开屏广告
@@ -225,6 +238,7 @@ Size: 29444
 MD5sum: 5c7d9075ac842f05dde029cc5ebdea2f
 SHA1: 5e915a1b9ca7053f8b993caa087e2f906a55d9a7
 SHA256: c5f80e88e6f608515cfbfa996e367c3947223d03cbf85b6cb80bf989e5501bf2
+
 Package: com.srl06.telegramnoupdate
 Name: TelegramNoUpdate
 Description: 屏蔽Telegram强制更新，已适配ios17.0和app13.5版本
@@ -241,6 +255,7 @@ Size: 13056
 MD5sum: f6ae1c15c81b4d796250970a45139c92
 SHA1: 03a87bce4567ebf23bebdb9b8eed350d0b86e2a6
 SHA256: 03fec4aa6e805e15b491b71046176140e2c5ab348bb0dfcbf0ed85968424b9dc
+
 Package: com.srl06.xcfnoads
 Name: 下厨房NoAds
 Description: 下厨房去广告：屏蔽开屏广告+ 详情页广告
@@ -256,6 +271,7 @@ Size: 5880
 MD5sum: 85d44f1167035e2a2141a9ac9b0cdc8d
 SHA1: 04d9339f292b2ce490d8e56fa858102539771109
 SHA256: 9c3a17522e89a0236a85a0c2b29c0e44020248c8a458f867ef35ecb3f7183a54
+
 Package: com.srl06.xmscnoads
 Name: 小米商城NoAds
 Description: 去掉小米商城启动时的开屏广告
@@ -272,6 +288,7 @@ Size: 14174
 MD5sum: fa683babef7b1b2d914472b91d350dbc
 SHA1: e7608fa5fcbed3caa602114562220edc995120ce
 SHA256: 8f105889e4fa1908ac35e4b8e842371de76227c171e25d8c33b66ad8ac998010
+
 Package: com.srl06.xmscnoads
 Name: 小米商城NoAds
 Description: 去掉小米商城(com.xiaomi.mishop)启动时的开屏广告。0.4 起做到无感：不再是「等广告出现→替它点跳过」，而是接管展示决策链的真门 —— MSRootViewController 的 shouldSkipSplashInfo: 一律 YES（App 自己走跳过分支直接进首页）、addSplashViewWithImage:buttonImage:splashItem: 吞掉（MSSplashView 压根不上窗，视频/GIF 开屏同样拦死），外加 MSSplashManager 的 getSplashViewShouldShowState→NO / imgShowTime→0 两道旧门。hook 走 MSHookMessageEx（ElleKit 真 hook，dlsym 取得，探测不到退回 runtime 覆盖），每道门被调用都记 [gate] 日志；轮询点跳过保留成 mode=0 / hook 漏网时的兜底。行为走 App 沙盒 Documents/XMSCNoSplash.cfg 远程可调。
@@ -288,6 +305,7 @@ Size: 16156
 MD5sum: 2c3b34b04e7d9c9f7dd24c0272c5d140
 SHA1: 8a4a0728bec5d3598ed804ac7fe00a1662a32c38
 SHA256: 0dbc4ba97c2798d3105a9020c5a6b210f949d79178dc1c6d5584871b6e51946a
+
 Package: com.srl06.xmscnoads
 Name: 小米商城NoAds
 Description: 去掉小米商城启动时的开屏广告。
@@ -304,6 +322,7 @@ Size: 15530
 MD5sum: 6622b97c5da1a54b4283322e733b69ff
 SHA1: cfe13a83b3b70ca443b646423b15d8226bc36e2c
 SHA256: 05e94dd27fafbe2654ba13959710882cd63e9d7060d4261b10dcce3b3546bd78
+
 Package: com.srl06.zhilianzhaopinnoads
 Name: 智联招聘NoAds
 Description: 去掉智联招聘的开屏广告，已适配ios17.0
@@ -320,6 +339,7 @@ Size: 22636
 MD5sum: f9c7d6642d754c3692d7a7307fceb62a
 SHA1: c87adba292d4942603b8aff4927b4fb93c45518b
 SHA256: 7a625d20249f7a783bcfc54a2ce92e179533f40f64045a61d42e2ebe713e236c
+
 Package: com.srl06.zhilianzhaopinnoads
 Name: 智联招聘NoAds
 Description: 去掉智联招聘(cn.com.zhaopin.zhilianzhaopin)的开屏广告。1.0 起无感：广告 view 在合成第一帧之前就被接管 —— -[UIView willMoveToWindow:] 上屏前藏掉它，同时走 App 自己的 skipAction/dismiss 退出流程（启动流程靠 disappearHandel 回调继续，不会挂住）；didMoveToWindow/viewDidAppear 双保险，轮询兜底扫窗口抓 hook 漏网。Advertising 模块是纯 Swift、决策方法不进 ObjC 方法表，所以出生点（view 上窗）就是真门。hook 走 MSHookMessageEx（dlsym 取得，探测不到退回 runtime 覆盖），每道门记 [gate] 日志；行为走 App 沙盒 Documents/ZhaopinNoSplash.cfg 远程可调。
@@ -336,6 +356,7 @@ Size: 22616
 MD5sum: 1cc505bf1e8935fb4b0b1aca57c1ed5f
 SHA1: cb0322cffe080638718c93d97a38e67df449753a
 SHA256: 7b6df92f5f388ef18ca37de924a744818e5939240ececed18802e290cf2f7ed7
+
 Package: com.wkk.gaodehook
 Name: 高德地图NoAds
 Description: 去开屏和部分豆腐块广告，测试版本：16.8.6，接大量冷门热门app定制去广告/去更新提示/精简app等业务。联系qq：1772773799（如果源内某些去广告插件下载deb安装不生效，请选择用TrollFools注入）
