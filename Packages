@@ -291,7 +291,7 @@ SHA256: 8f105889e4fa1908ac35e4b8e842371de76227c171e25d8c33b66ad8ac998010
 
 Package: com.srl06.xmscnoads
 Name: 小米商城NoAds
-Description: 去掉小米商城启动时的开屏广告。
+Description: 去掉小米商城(com.xiaomi.mishop)启动时的开屏广告。0.4 起做到无感：不再是「等广告出现→替它点跳过」，而是接管展示决策链的真门 —— MSRootViewController 的 shouldSkipSplashInfo: 一律 YES（App 自己走跳过分支直接进首页）、addSplashViewWithImage:buttonImage:splashItem: 吞掉（MSSplashView 压根不上窗，视频/GIF 开屏同样拦死），外加 MSSplashManager 的 getSplashViewShouldShowState→NO / imgShowTime→0 两道旧门。hook 走 MSHookMessageEx（ElleKit 真 hook，dlsym 取得，探测不到退回 runtime 覆盖），每道门被调用都记 [gate] 日志；轮询点跳过保留成 mode=0 / hook 漏网时的兜底。行为走 App 沙盒 Documents/XMSCNoSplash.cfg 远程可调。
 Maintainer: srl06
 Author: srl06
 Section: Tweaks
@@ -301,10 +301,10 @@ Architecture: iphoneos-arm64e
 Version: 0.4
 Installed-Size: 204
 Filename: debs/com.srl06.xmscnoads_0.4_iphoneos-arm64e.deb
-Size: 15528
-MD5sum: 2ac7770e9fdd47f7113e310d1969bc2d
-SHA1: d001ce4596ca474548ce52508c6bfa73ba0d0937
-SHA256: a1560a4d705219ca2eec82aaf8268468171fb927bba823566a04f8174d901941
+Size: 16156
+MD5sum: 2c3b34b04e7d9c9f7dd24c0272c5d140
+SHA1: 8a4a0728bec5d3598ed804ac7fe00a1662a32c38
+SHA256: 0dbc4ba97c2798d3105a9020c5a6b210f949d79178dc1c6d5584871b6e51946a
 
 Package: com.srl06.zhilianzhaopinnoads
 Name: 智联招聘NoAds
