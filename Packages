@@ -443,6 +443,23 @@ MD5sum: 62a24dcc208d00ca2c729ec4feab80c8
 SHA1: db1387a1b4d2476dc5fdd1af4e8c996ba1f49ce2
 SHA256: 340b9e2f142f64c0db00722f8648ffc2ee212ec249c2e6c37e7789badb55b1af
 
+Package: com.srl06.tuhunoads
+Name: 途虎养车NoAds
+Description: 屏蔽途虎养车的开屏广告。
+Maintainer: srl06
+Author: srl06
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Tag: purpose::extension
+Architecture: iphoneos-arm64e
+Version: 1.2
+Installed-Size: 240
+Filename: debs/com.srl06.tuhunoads_1.2_iphoneos-arm64e.deb
+Size: 28092
+MD5sum: c79fdf7368d89c76f837d4fcb5229d08
+SHA1: 4d3c7b45075bda800b2f266e04be12857466b4e9
+SHA256: 42849cf3c950f8050721cd665debe218859584cd0fb48fdd2bf1603ebb6bf6c9
+
 Package: com.srl06.xcfnoads
 Name: 下厨房NoAds
 Description: 下厨房去广告：屏蔽开屏广告+ 详情页广告
